@@ -6,8 +6,10 @@ public class Item : ScriptableObject
 {
     public Sprite itemSprite;
     public SlotTag slotTag;
-    [SerializeField] int ItemScore;
-    [SerializeField] int Strength;
+    [SerializeField] public int ItemScore;
+    [SerializeField] public int Physical;
+    [SerializeField] public int Magic;
+    [SerializeField] public int Defence;
     
     public GameObject prefab;
 }
