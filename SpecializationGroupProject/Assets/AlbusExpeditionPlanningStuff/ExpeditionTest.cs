@@ -14,6 +14,7 @@ public class ExpeditionTest : MonoBehaviour
     //list of GearBaseCode which is a scriptable object
     public List<GearBaseCode> GearList = new List<GearBaseCode>();
     public List<GearBaseCode> LowestRankGearList = new List<GearBaseCode>();
+
     void Start()
     {
         //just for testing, but loops 4 times to GearBaseCode to list
