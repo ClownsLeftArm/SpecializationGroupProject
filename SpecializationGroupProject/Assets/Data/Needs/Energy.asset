@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NeedType
   startValue: 20
   DecayAmount: 1
-  urgencyCurve: 0
+  urgencyCurve: 1

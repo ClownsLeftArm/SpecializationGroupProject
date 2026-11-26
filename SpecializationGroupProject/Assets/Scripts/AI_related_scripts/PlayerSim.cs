@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using System.Collections;
+using System.Reflection;
 
 public class PlayerSim : MonoBehaviour
 {
@@ -38,6 +39,7 @@ public class PlayerSim : MonoBehaviour
     private NeedsChoice currentChoice;
     private float timeInState = 0f;
     private float pickIntervallCounter = 0f;
+    private float distanceFallof = 1;
 
     public float minAcceptableScore = 5f;
     public float needEmergencyThreshold = 15f;
@@ -66,8 +68,7 @@ public class PlayerSim : MonoBehaviour
     void Update()
     {
         timeInState += Time.deltaTime;
-        pickIntervallCounter += Time.deltaTime;
-        Debug.Log($"action: {currentState}");
+        //Debug.Log($"action: {currentState}");
 
         switch (currentGlobalState)
         {
@@ -87,6 +88,7 @@ public class PlayerSim : MonoBehaviour
                 break;
             
             case State.Roam:
+                pickIntervallCounter += Time.deltaTime;
 
                 if (pickIntervallCounter >= 5) Pick();
                 if (agent.remainingDistance < minDistanceUntilReached)
@@ -106,47 +108,51 @@ public class PlayerSim : MonoBehaviour
                 break;
             
             case State.PerformingAction:
-
+                
                 NeedsGain(currentChoice.action, currentChoice.action.actionLength);
                 bool done = timeInState >= currentChoice.action.actionLength;
                 bool interrupt = timeInState >= 10f && Interrupt();
-
-                if(done || interrupt)
+                //Debug.Log("Time in state: " + timeInState);
+                if (done || interrupt)
                 {
+                    //EnterState(State.Roam);
                     Pick();
                 }
+                
                 break;
         }
     }
 
     private void Pick()
     {
-        Debug.Log("pick");
+        //Debug.Log("pick");
         pickIntervallCounter = 0;
 
         NeedsChoice? next = Choose();
 
-        if(next.HasValue && next.Value.obj == currentChoice.obj && next.Value.action == currentChoice.action)
-        {
+        // check if the player needs to use the same obj as the current
+        if (next.HasValue && next.Value.obj == currentChoice.obj && next.Value.action == currentChoice.action)
+        {   
+            // is the player ready to perform the same action again?
             if (currentState == State.PerformingAction && timeInState >= currentChoice.action.actionLength)
             {
                 timeInState = 0f;
                 return;
             }
-            
-        }
 
+        }
+        
         Release();
 
-        if(next == null)
+        // roam if the player is all fine
+        if (next == null)
         {
-            //EnterState(State.Idle);
             EnterState(State.Roam);
             return;
         }
 
         currentChoice = next.Value;
-
+        // move to the selected obj to gain some needs back  
         MoveTo(currentChoice.obj.InteractionPoint.position, State.MovingToAction);
 
     }
@@ -157,48 +163,39 @@ public class PlayerSim : MonoBehaviour
 
         float bestScore = minAcceptableScore;
 
-        foreach(SmartObject obj in smartObjects)
+        foreach (SmartObject obj in smartObjects)
         {
             float dist = Vector3.Distance(transform.position, obj.InteractionPoint.position);
-            foreach(ActionData action in obj.actions)
+            foreach (ActionData action in obj.actions)
             {
-                float score = ScoreAction(action) / (1f + dist);
-                Debug.Log($"bestScore: {score}");
+                float score = (ScoreAction(action) - (1f + dist * distanceFallof)) / 100f; //dividing with 100 to avoid having so large values
+                //Debug.Log($"ScoreCalc: ({action.displayName}) {ScoreAction(action)} - (1f + {dist} * {distanceFallof}) / 100 = Score: {score}");
 
-                if(score > bestScore)
+                if (score > bestScore)
                 {
                     bestScore = score;
-                    best = new NeedsChoice {obj = obj, action = action, score = score};
+                    best = new NeedsChoice { obj = obj, action = action, score = score };
                 }
             }
         }
-        
+
         return best;
     }
 
-    private void Release()
-    {
-        currentChoice = default;
-    }
 
     private float ScoreAction(ActionData action)
     {
         float score = 0;
-        foreach(Advertisement ad in action.ads)
+        foreach (Advertisement ad in action.ads)
         {
             float value = needs[ad.need];
-            float gain = ad.gain > 0 ? Mathf.Min(ad.gain, 100f - value) : ad.gain;
+            float gain = ad.gain /*  > 0 ? Mathf.Min(ad.gain, 100f - value) : ad.gain*/;
 
             score += value < needEmergencyThreshold ? float.MaxValue : ad.need.Urgency(value) * gain;
         }
         return score;
     }
 
-    private void EnterState(State state)
-    {
-        timeInState = 0;
-        currentState = state;
-    }
 
     private bool Interrupt()
     {
@@ -206,10 +203,21 @@ public class PlayerSim : MonoBehaviour
         {
             if (n.Value < needEmergencyThreshold && currentChoice.action == null || Array.TrueForAll(currentChoice.action.ads, a => a.need != n.Key))
             {
+                //Debug.LogError("Interupted action");
                 return true;
             }
         }
         return false;
+    }
+    private void Release()
+    {
+        currentChoice = default;
+    }
+
+    private void EnterState(State state)
+    {
+        timeInState = 0;
+        currentState = state;
     }
 
     private void NeedsDecay()
@@ -224,8 +232,11 @@ public class PlayerSim : MonoBehaviour
     {
         foreach(Advertisement ad in action.ads)
         {
-            needs[ad.need] = Mathf.Clamp(needs[ad.need] + Time.deltaTime * ad.gain /* / action.actionLength * timeInState*/, 0, 100);
+            // calculates how much to gain so the time the actyion take and the amount the action should give is correct. ex: actionTime = 10, gain = 30, --> should get deltatime * 3 to get 30 gain in 10 sec 
+            float adGain = ad.gain / ActionTime;
+            needs[ad.need] = Mathf.Clamp(needs[ad.need] + Time.deltaTime * adGain/* * ad.gain*/ /* / action.actionLength * timeInState*/, 0, 100);
         }
+        
     }
 
     private bool Arrived()
