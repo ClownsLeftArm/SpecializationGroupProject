@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class InventoryItem : MonoBehaviour
+public class InventoryItem : MonoBehaviour, IPointerClickHandler
 {
     private Image itemIcon;
     public CanvasGroup canvasGroup {get; private set;} // We'll see if we can work without this one or not

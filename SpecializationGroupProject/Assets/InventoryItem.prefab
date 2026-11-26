@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 321308186138694176}
   - component: {fileID: 3946946508127132063}
   - component: {fileID: 4869924446516464109}
+  - component: {fileID: 9100904405552748690}
   m_Layer: 0
   m_Name: InventoryItem
   m_TagString: Untagged
@@ -88,3 +89,15 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2030312310120502316}
   m_CullTransparentMesh: 1
+--- !u!225 &9100904405552748690
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2030312310120502316}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
