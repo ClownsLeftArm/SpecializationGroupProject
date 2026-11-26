@@ -24,6 +24,24 @@ public class GearRatingAndRecomendation : MonoBehaviour
         
     }
 
+    //Check if any slot doesnt have an item equiped in it
+    public void CheckIfAnySlotEmpty()
+    {
+
+    }
+
+    //if any equipment slot is not equiped, recoment best item from inventory for that slot, otherwise recomend to buy item
+    public void CheckInventoryForItem()
+    {
+        
+    }
+
+    public void AffordItem()
+    {
+
+    }
+
+    // check equiped items and gets out the lowest scoring item
     public void PickOutLowestGear()
     {
         TemporaryInt = int.MaxValue;
@@ -37,10 +55,14 @@ public class GearRatingAndRecomendation : MonoBehaviour
                 TemporaryInt = EquipedItemList[i].ItemScore;
                 LowestEquipedItem.Add(EquipedItemList[i]);
             }
-            else if (EquipedItemList[i].ItemScore = TemporaryInt)
+            else if (EquipedItemList[i].ItemScore == TemporaryInt)
             {
                 LowestEquipedItem.Add(EquipedItemList[i]);
             }
+        }
+        for(int i = 0; i < LowestEquipedItem.Count; i++)
+        {
+            print(LowestEquipedItem[i].ItemScore);
         }
 
     }
