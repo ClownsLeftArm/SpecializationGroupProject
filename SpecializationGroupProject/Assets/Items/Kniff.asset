@@ -15,5 +15,7 @@ MonoBehaviour:
   itemSprite: {fileID: -4070084247295956155, guid: 11ebc7b5d95b90f4f9c8033eb5a85620, type: 3}
   slotTag: 0
   ItemScore: 0
-  Strength: 0
+  Physical: 1
+  Magic: 2
+  Defence: 4
   prefab: {fileID: 2030312310120502316, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
