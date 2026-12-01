@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemSprite: {fileID: 21300000, guid: 5a5a579af50c3764b96ca409968b2f6f, type: 3}
   slotTag: 4
-  ItemScore: 0
-  Physical: 0
-  Magic: 0
-  Defence: 0
+  ItemScore: 400
+  Physical: 35
+  Magic: 28
+  Defence: 16
   prefab: {fileID: 2030312310120502316, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
