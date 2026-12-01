@@ -18,4 +18,5 @@ MonoBehaviour:
   Physical: 15
   Magic: 23
   Defence: 56
+  Cost: 50
   prefab: {fileID: 2030312310120502316, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
