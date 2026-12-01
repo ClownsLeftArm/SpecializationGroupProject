@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class Inventory : MonoBehaviour
 {
 public static Inventory Singleton;
-public static InventoryItem carriedItem;
+public static InventoryItem heldItem;
 
 [SerializeField] InventorySlot[] inventorySlots;
 
@@ -28,14 +28,11 @@ public static InventoryItem carriedItem;
     {
         Item randomItem;
         Debug.Log("Item Given!");
-        // if (randomItem == null)
-        // {
-            int random = Random.Range(0, items.Length);
-            randomItem = items[random];
-       // }
+        int random = Random.Range(0, items.Length);
+        randomItem = items[random];
         for (int i = 0; i<inventorySlots.Length; i++)
         {
-            if (inventorySlots[i].currentItem == null)
+            if (inventorySlots[i].slottedItem == null)
             {
                 Instantiate(itemPrefab, inventorySlots[i].transform).Initialize(randomItem, inventorySlots[i]);
                 break;
@@ -45,17 +42,18 @@ public static InventoryItem carriedItem;
 
     void Update()
     {
-        if (carriedItem == null) return;
+        if (heldItem == null) return;
         
-        carriedItem.transform.position = Input.mousePosition;
+        heldItem.transform.position = Input.mousePosition;
     }
 
-    public void SetCarriedItem(InventoryItem item)
+    public void SetHeldItem(InventoryItem item)
     {
-        if (carriedItem != null)
+        if (heldItem != null)
         {
-            if (item.currentSlot.slotTag != SlotTag.None && item.currentSlot.slotTag != carriedItem.myItem.slotTag) return;
-            item.currentSlot.SetItem(carriedItem);
+            if (item.currentSlot.slotTag != SlotTag.None && item.currentSlot.slotTag != heldItem.myItem.slotTag) return;
+            item.currentSlot.SetItem(heldItem);
+            heldItem = null;
         }
 
         if (item.currentSlot.slotTag != SlotTag.None)
@@ -63,8 +61,9 @@ public static InventoryItem carriedItem;
             SetEquippedItem(item.currentSlot.slotTag, null);
         }
         
-        carriedItem = item;
-        carriedItem.canvasGroup.blocksRaycasts = false;
+        heldItem = item;
+        Debug.Log(heldItem);
+        heldItem.canvasGroup.blocksRaycasts = false;
         item.transform.SetParent(draggablesTransform);
     }
 
@@ -86,7 +85,7 @@ public static InventoryItem carriedItem;
                 break;
             case SlotTag.Legs:
                 break;
-            case SlotTag.Feet:
+            case SlotTag.Weapon:
                 break;
         }
     }
