@@ -20,8 +20,6 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
             { 
                 if (slotTag != SlotTag.None && Inventory.heldItem.myItem.slotTag != slotTag) return;
                 SwapItem(Inventory.heldItem);
-                Debug.Log("InventorySlot Swapped");
-                //AddStats()
             }
             
         }
@@ -35,7 +33,6 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
             slottedItem.currentSlot = this;
             slottedItem.transform.SetParent(transform);
             slottedItem.transform.localPosition = Vector3.zero;
-            //slottedItem.canvasGroup.blocksRaycasts = true;
 
             if (slotTag != SlotTag.None)
             {
