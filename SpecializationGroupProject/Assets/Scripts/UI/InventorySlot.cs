@@ -20,6 +20,8 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
             { 
                 if (slotTag != SlotTag.None && Inventory.heldItem.myItem.slotTag != slotTag) return;
                 SwapItem(Inventory.heldItem);
+                Debug.Log("InventorySlot Swapped");
+                //AddStats()
             }
             
         }

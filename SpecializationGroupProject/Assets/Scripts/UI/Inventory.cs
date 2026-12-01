@@ -6,6 +6,7 @@ public class Inventory : MonoBehaviour
 {
 public static Inventory Singleton;
 public static InventoryItem heldItem;
+public int Gold;
 
 [SerializeField] InventorySlot[] inventorySlots;
 
