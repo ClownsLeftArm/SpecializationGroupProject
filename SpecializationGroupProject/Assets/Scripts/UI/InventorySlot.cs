@@ -3,34 +3,68 @@ using UnityEngine.EventSystems;
 
 public class InventorySlot : MonoBehaviour, IPointerClickHandler
 {
-    public InventoryItem currentItem {get; set;}
+    public InventoryItem slottedItem;
     public SlotTag slotTag;
+    
+    private bool IsOccupied { get => slottedItem != null; }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            if (Inventory.carriedItem == null) return;
-            if (slotTag != SlotTag.None && Inventory.carriedItem.myItem.slotTag != slotTag) return;
-            SetItem(Inventory.carriedItem);
+            if (Inventory.heldItem == null)
+            {
+                Inventory.Singleton.SetHeldItem(slottedItem);
+            }
+            else
+            { 
+                if (slotTag != SlotTag.None && Inventory.heldItem.myItem.slotTag != slotTag) return;
+                SwapItem(Inventory.heldItem);
+                Debug.Log("InventorySlot Swapped");
+                //AddStats()
+            }
+            
         }
     }
 
-    public void SetItem(InventoryItem item)
+    public InventoryItem SetItem(InventoryItem item)
     {
-        Inventory.carriedItem = null;
-        //Empty old slot
-        item.currentSlot.currentItem = null;
-        
-        currentItem = item;
-        currentItem.currentSlot = this;
-        currentItem.transform.SetParent(transform);
-        currentItem.canvasGroup.blocksRaycasts = true;
+            //Empty old slot
+            InventoryItem oldItem = slottedItem;
+            slottedItem = item;
+            slottedItem.currentSlot = this;
+            slottedItem.transform.SetParent(transform);
+            slottedItem.transform.localPosition = Vector3.zero;
+            //slottedItem.canvasGroup.blocksRaycasts = true;
 
-        if (slotTag != SlotTag.None)
-        {
-            Inventory.Singleton.SetEquippedItem(slotTag, currentItem);
-        }
+            if (slotTag != SlotTag.None)
+            {
+                Inventory.Singleton.SetEquippedItem(slotTag, slottedItem);
+            }
+            return oldItem;
+    }
+    
+    public void SwapItem(InventoryItem newItem)
+    {
+    InventorySlot fromSlot = newItem.currentSlot;
+    if (fromSlot == this)
+    {
+        Inventory.heldItem = null;
+        SetItem(newItem);
+        return;
+    }
+    Inventory.heldItem = SetItem(newItem);
+            SetItem(newItem);
+            fromSlot.SetItem(Inventory.heldItem);
+            
+            // oldItem = Inventory.heldItem;
+            // Inventory.heldItem = slottedItem;
+            // slottedItem = oldItem;
+            // slottedItem.transform.SetParent(transform);
+            // slottedItem.transform.localPosition = Vector3.zero;
+            // Inventory.heldItem.currentSlot = fromSlot;
+            // slottedItem.currentSlot = null;
+            // oldItem = null;
     }
 
 }

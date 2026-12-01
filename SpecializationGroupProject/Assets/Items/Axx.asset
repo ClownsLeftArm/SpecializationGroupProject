@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Axx
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemSprite: {fileID: 21300000, guid: 403f20b908f64cd439da4beaf4e8fa25, type: 3}
-  slotTag: 0
-  ItemScore: 0
-  Strength: 0
+  slotTag: 4
+  ItemScore: 200
+  Physical: 15
+  Magic: 23
+  Defence: 56
+  Cost: 50
   prefab: {fileID: 2030312310120502316, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
