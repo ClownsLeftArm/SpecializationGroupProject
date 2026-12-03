@@ -15,7 +15,7 @@ public int Gold;
 
 private PlayerObject PlayerObjectRef;
 
-[SerializeField] InventorySlot[] inventorySlots;
+[SerializeField] public InventorySlot[] inventorySlots;
 
 [SerializeField] Transform draggablesTransform;
 [SerializeField] InventoryItem itemPrefab;
