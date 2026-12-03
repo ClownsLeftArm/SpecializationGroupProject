@@ -31,7 +31,7 @@ public class PlayerSim : MonoBehaviour
     }
 
     private NavMeshAgent agent;
-    private List<SmartObject> smartObjects = new();
+    private static List<SmartObject> smartObjects = new();
     private Dictionary<NeedType, float> needs = new Dictionary<NeedType, float>();
     private State currentState;
     private GlobalState currentGlobalState;
@@ -112,7 +112,8 @@ public class PlayerSim : MonoBehaviour
                 NeedsGain(currentChoice.action, currentChoice.action.actionLength);
                 bool done = timeInState >= currentChoice.action.actionLength;
                 bool interrupt = timeInState >= 10f && Interrupt();
-                //Debug.Log("Time in state: " + timeInState);
+
+                // is it interuppting to early??
                 if (done || interrupt)
                 {
                     //EnterState(State.Roam);
@@ -264,7 +265,7 @@ public class PlayerSim : MonoBehaviour
     }
 
 
-    private void GetSmartObjects()
+    public static void GetSmartObjects()
     {
         smartObjects.Clear();
         smartObjects.AddRange(FindObjectsByType<SmartObject>().ToList());
