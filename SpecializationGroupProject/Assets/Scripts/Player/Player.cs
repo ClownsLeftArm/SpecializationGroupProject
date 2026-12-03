@@ -3,39 +3,26 @@ using System;
 
 public class Player : MonoBehaviour
 {
-    public static event Action OnPlayerTurnEnd;
+    [Header("Player Stats")]
+    [SerializeField]
+    private float damage;
+    [SerializeField]
+    private float maxHealth;
 
-    void OnEnable()
+    private float currentHealth;
+
+    public float Damage => damage;
+
+    private void Start()
     {
-        Enemy.OnEnemyTurnEnd += BeginTurn;
-        EnterDungeon.EnteredDungeon += BeginTurn;
+        currentHealth = maxHealth;
     }
 
-    void OnDisable()
+    public bool TakeDamage(float damage)
     {
-        Enemy.OnEnemyTurnEnd -= BeginTurn;
-        EnterDungeon.EnteredDungeon -= BeginTurn;
-    }
+        currentHealth -= damage;
 
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-    
-    void BeginTurn()
-    {
-        Debug.Log("Player has started their turn!");
-        EndTurn();
-    }
-
-    void EndTurn()
-    {
-        Debug.Log("Player has ended their turn!");
-        OnPlayerTurnEnd?.Invoke();
+        if (currentHealth <= 0) return true;
+        else return false;
     }
 }
