@@ -3,6 +3,7 @@ using NUnit.Framework.Internal;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -18,18 +19,26 @@ public class StoreItem : MonoBehaviour
     [SerializeField] TextMeshProUGUI ItemStatsText;
     [SerializeField] TextMeshProUGUI ItemCostText;
 
+    private Inventory inventoryRef;
     //inventory stuff
-    [SerializeField] InventorySlot[] inventorySlots;
+    InventorySlot[] emptySlots = new InventorySlot[24];
     [SerializeField] InventoryItem itemPrefab;
-    [SerializeField] Inventory TheInventory;
 
     private string StatText;
 
     private void Start()
     {
         StatText = "Physical: " + ItemToBuy.Physical + "\n" + "Magical: " + ItemToBuy.Magic + "\n" + "Defence: " + ItemToBuy.Defence;
-       
-
+        inventoryRef = FindAnyObjectByType<Inventory>();
+        
+        for (int i = 0; i < emptySlots.Length; i++)
+        {
+            InventorySlot emptySlot = inventoryRef.inventorySlots[i];
+            if (emptySlot.slotTag == SlotTag.None)
+            {
+                emptySlots[i] = emptySlot;
+            }
+        }
         ItemImage.sprite = ItemToBuy.itemSprite;
         ItemName.text = ItemToBuy.name;
         ItemStatsText.text = StatText;
@@ -37,14 +46,14 @@ public class StoreItem : MonoBehaviour
     }
 
     public void BuyItemFunction()
-    {   if(TheInventory.Gold >= ItemToBuy.Cost)
+    {   if(Inventory.Gold >= ItemToBuy.Cost)
         {
-            TheInventory.Gold -= ItemToBuy.Cost;
-            for (int i = 0; i < inventorySlots.Length; i++)
+            Inventory.Gold -= ItemToBuy.Cost;
+            for (int i = 0; i < emptySlots.Length; i++)
             {
-                if (inventorySlots[i].slottedItem == null)
+                if (emptySlots[i].slottedItem == null)
                 {
-                    Instantiate(itemPrefab, inventorySlots[i].transform).Initialize(ItemToBuy, inventorySlots[i]);
+                    Instantiate(itemPrefab, emptySlots[i].transform).Initialize(ItemToBuy, emptySlots[i]);
                     break;
                 }
             }

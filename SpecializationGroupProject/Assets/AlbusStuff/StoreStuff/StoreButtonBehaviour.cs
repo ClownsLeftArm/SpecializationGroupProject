@@ -13,16 +13,19 @@ public class StoreButtonBehaviour : MonoBehaviour
     [SerializeField] GameObject HelmetPanel;
     [SerializeField] GameObject ChestplatePanel;
     [SerializeField] GameObject LeggingsPanel;
+    [SerializeField] GameObject InventoryPanel;
 
 
     public void OpenStoreFunction()
     {
         StorePanel.SetActive(true);
+        InventoryPanel.SetActive(true);
     }
 
     public void CloseStoreFunction()
     {
         StorePanel.SetActive(false);
+        InventoryPanel.SetActive(false);
     }
 
     public void OpenWeaponsFunction()

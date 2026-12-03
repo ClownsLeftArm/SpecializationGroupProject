@@ -1,5 +1,6 @@
 using JetBrains.Annotations;
 using TMPro;
+using UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,7 @@ public class Inventory : MonoBehaviour
 {
 public static Inventory Singleton;
 public static InventoryItem heldItem;
-public int Gold;
+public static int Gold;
 
 [SerializeField] private TextMeshProUGUI PhysicalStatText;
 [SerializeField] private TextMeshProUGUI MagicalStatText;
@@ -15,7 +16,7 @@ public int Gold;
 
 private PlayerObject PlayerObjectRef;
 
-[SerializeField] InventorySlot[] inventorySlots;
+[SerializeField] public InventorySlot[] inventorySlots;
 
 [SerializeField] Transform draggablesTransform;
 [SerializeField] InventoryItem itemPrefab;
@@ -28,6 +29,7 @@ private PlayerObject PlayerObjectRef;
 
     private void Awake()
     {
+        
         Singleton = this;
         giveItemButton.onClick.AddListener(delegate { SpawnInventoryItem(); } );
         PlayerObjectRef = FindAnyObjectByType<PlayerObject>();
@@ -72,7 +74,6 @@ private PlayerObject PlayerObjectRef;
         }
         
         heldItem = item;
-        Debug.Log(heldItem);
         heldItem.canvasGroup.blocksRaycasts = false;
         item.transform.SetParent(draggablesTransform);
     }
@@ -99,14 +100,20 @@ private PlayerObject PlayerObjectRef;
     public void UpdateStats(InventoryItem item = null)
     {
         //Foreach Stat in PlayerObject, add on modifier and then rewrite numbers
-        if (item != null)
-        {
-        PlayerObjectRef.Defence += item.myItem.Defence;
-        PlayerObjectRef.PhysicalDmg += item.myItem.Physical;
-        PlayerObjectRef.MagicalDmg += item.myItem.Magic;
-        }
+        AddStats(item);
+        
         PhysicalStatText.SetText("Physical: " + PlayerObjectRef.PhysicalDmg);
         MagicalStatText.SetText("Magical: " + PlayerObjectRef.MagicalDmg);
         DefenceStatText.SetText("Defence: " + PlayerObjectRef.Defence);
+    }
+
+    public void AddStats(InventoryItem item = null)
+    {
+        if (item != null)
+        {
+            PlayerObjectRef.Defence += item.myItem.Defence;
+            PlayerObjectRef.PhysicalDmg += item.myItem.Physical;
+            PlayerObjectRef.MagicalDmg += item.myItem.Magic;
+        }
     }
 }

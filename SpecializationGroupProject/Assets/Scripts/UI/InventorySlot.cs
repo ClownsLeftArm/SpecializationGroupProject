@@ -1,32 +1,34 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class InventorySlot : MonoBehaviour, IPointerClickHandler
+namespace UI
 {
-    public InventoryItem slottedItem;
-    public SlotTag slotTag;
+    public class InventorySlot : MonoBehaviour, IPointerClickHandler
+    {
+        public InventoryItem slottedItem;
+        public SlotTag slotTag;
     
-    private bool IsOccupied { get => slottedItem != null; }
+        private bool IsOccupied { get => slottedItem != null; }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        if (eventData.button == PointerEventData.InputButton.Left)
+        public void OnPointerClick(PointerEventData eventData)
         {
-            if (Inventory.heldItem == null)
+            if (eventData.button == PointerEventData.InputButton.Left)
             {
-                Inventory.Singleton.SetHeldItem(slottedItem);
-            }
-            else
-            { 
-                if (slotTag != SlotTag.None && Inventory.heldItem.myItem.slotTag != slotTag) return;
-                SwapItem(Inventory.heldItem);
-            }
+                if (Inventory.heldItem == null)
+                {
+                    Inventory.Singleton.SetHeldItem(slottedItem);
+                }
+                else
+                { 
+                    if (slotTag != SlotTag.None && Inventory.heldItem.myItem.slotTag != slotTag) return;
+                    SwapItem(Inventory.heldItem);
+                }
             
+            }
         }
-    }
 
-    public InventoryItem SetItem(InventoryItem item)
-    {
+        public InventoryItem SetItem(InventoryItem item)
+        {
             //Empty old slot
             InventoryItem oldItem = slottedItem;
             slottedItem = item;
@@ -39,18 +41,18 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
                 Inventory.Singleton.SetEquippedItem(slotTag, slottedItem);
             }
             return oldItem;
-    }
+        }
     
-    public void SwapItem(InventoryItem newItem)
-    {
-    InventorySlot fromSlot = newItem.currentSlot;
-    if (fromSlot == this)
-    {
-        Inventory.heldItem = null;
-        SetItem(newItem);
-        return;
-    }
-    Inventory.heldItem = SetItem(newItem);
+        public void SwapItem(InventoryItem newItem)
+        {
+            InventorySlot fromSlot = newItem.currentSlot;
+            if (fromSlot == this)
+            {
+                Inventory.heldItem = null;
+                SetItem(newItem);
+                return;
+            }
+            Inventory.heldItem = SetItem(newItem);
             SetItem(newItem);
             fromSlot.SetItem(Inventory.heldItem);
             
@@ -62,6 +64,7 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
             // Inventory.heldItem.currentSlot = fromSlot;
             // slottedItem.currentSlot = null;
             // oldItem = null;
-    }
+        }
 
+    }
 }
