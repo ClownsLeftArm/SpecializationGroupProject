@@ -33,7 +33,6 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
             slottedItem.currentSlot = this;
             slottedItem.transform.SetParent(transform);
             slottedItem.transform.localPosition = Vector3.zero;
-            //slottedItem.canvasGroup.blocksRaycasts = true;
 
             if (slotTag != SlotTag.None)
             {

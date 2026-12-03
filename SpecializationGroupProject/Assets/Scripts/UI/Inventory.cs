@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,6 +7,13 @@ public class Inventory : MonoBehaviour
 {
 public static Inventory Singleton;
 public static InventoryItem heldItem;
+public int Gold;
+
+[SerializeField] private TextMeshProUGUI PhysicalStatText;
+[SerializeField] private TextMeshProUGUI MagicalStatText;
+[SerializeField] private TextMeshProUGUI DefenceStatText;
+
+private PlayerObject PlayerObjectRef;
 
 [SerializeField] InventorySlot[] inventorySlots;
 
@@ -18,10 +26,12 @@ public static InventoryItem heldItem;
 [Header("Testing")]
 [SerializeField] Button giveItemButton;
 
-    void Awake()
+    private void Awake()
     {
         Singleton = this;
         giveItemButton.onClick.AddListener(delegate { SpawnInventoryItem(); } );
+        PlayerObjectRef = FindAnyObjectByType<PlayerObject>();
+        UpdateStats();
     }
 
     public void SpawnInventoryItem()
@@ -74,12 +84,8 @@ public static InventoryItem heldItem;
             case SlotTag.Head:
                 if (item == null)
                 {
-                    
                 }
-                else
-                {
-                    
-                }
+                UpdateStats(item);
                 break;
             case SlotTag.Chest:
                 break;
@@ -88,5 +94,19 @@ public static InventoryItem heldItem;
             case SlotTag.Weapon:
                 break;
         }
+    }
+
+    public void UpdateStats(InventoryItem item = null)
+    {
+        //Foreach Stat in PlayerObject, add on modifier and then rewrite numbers
+        if (item != null)
+        {
+        PlayerObjectRef.Defence += item.myItem.Defence;
+        PlayerObjectRef.PhysicalDmg += item.myItem.Physical;
+        PlayerObjectRef.MagicalDmg += item.myItem.Magic;
+        }
+        PhysicalStatText.SetText("Physical: " + PlayerObjectRef.PhysicalDmg);
+        MagicalStatText.SetText("Magical: " + PlayerObjectRef.MagicalDmg);
+        DefenceStatText.SetText("Defence: " + PlayerObjectRef.Defence);
     }
 }
