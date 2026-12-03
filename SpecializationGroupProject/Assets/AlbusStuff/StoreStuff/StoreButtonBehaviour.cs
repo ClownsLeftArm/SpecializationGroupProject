@@ -9,10 +9,10 @@ using UnityEditor;
 public class StoreButtonBehaviour : MonoBehaviour
 {
     [SerializeField] GameObject StorePanel;
-    [SerializeField] GameObject WeaponsPanel;
-    [SerializeField] GameObject HelmetPanel;
-    [SerializeField] GameObject ChestplatePanel;
-    [SerializeField] GameObject LeggingsPanel;
+    [SerializeField] GameObject WeaponList;
+    [SerializeField] GameObject HelmetList;
+    [SerializeField] GameObject ChestplateList;
+    [SerializeField] GameObject BootList;
 
 
     public void OpenStoreFunction()
@@ -27,30 +27,30 @@ public class StoreButtonBehaviour : MonoBehaviour
 
     public void OpenWeaponsFunction()
     {
-        WeaponsPanel.SetActive(true);
-        HelmetPanel.SetActive(false);
-        ChestplatePanel.SetActive(false);
-        LeggingsPanel.SetActive(false);
+        WeaponList.SetActive(true);
+        HelmetList.SetActive(false);
+        ChestplateList.SetActive(false);
+        BootList.SetActive(false);
     }
     public void OpenHelmetFunction()
     {
-        WeaponsPanel.SetActive(false);
-        HelmetPanel.SetActive(true);
-        ChestplatePanel.SetActive(false);
-        LeggingsPanel.SetActive(false);
+        WeaponList.SetActive(false);
+        HelmetList.SetActive(true);
+        ChestplateList.SetActive(false);
+        BootList.SetActive(false);
     }
     public void OpenChestplateFunction()
     {
-        WeaponsPanel.SetActive(false);
-        HelmetPanel.SetActive(false);
-        ChestplatePanel.SetActive(true);
-        LeggingsPanel.SetActive(false);
+        WeaponList.SetActive(false);
+        HelmetList.SetActive(false);
+        ChestplateList.SetActive(true);
+        BootList.SetActive(false);
     }
     public void OpenLeggingsFunction()
     {
-        WeaponsPanel.SetActive(false);
-        HelmetPanel.SetActive(false);
-        ChestplatePanel.SetActive(false);
-        LeggingsPanel.SetActive(true);
+        WeaponList.SetActive(false);
+        HelmetList.SetActive(false);
+        ChestplateList.SetActive(false);
+        BootList.SetActive(true);
     }
 }
