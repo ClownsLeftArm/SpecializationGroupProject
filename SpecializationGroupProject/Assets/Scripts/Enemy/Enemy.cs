@@ -3,7 +3,11 @@ using System;
 
 public class Enemy : MonoBehaviour
 {
+
     [Header("Enemy Stats")]
+    public string enemyName;
+    [SerializeField]
+    private float damage;
     [SerializeField]
     private float strength;
     [SerializeField]
@@ -15,21 +19,10 @@ public class Enemy : MonoBehaviour
     [SerializeField]
     private float gold;
 
-    private float damage;
     private float currentHealth;
     private float armour;
 
-    public static event Action OnEnemyTurnEnd;
-
-    void OnEnable()
-    {
-        Player.OnPlayerTurnEnd += BeginTurn;
-    }
-
-    void OnDisable()
-    {
-        Player.OnPlayerTurnEnd -= BeginTurn;
-    }
+    public float Damage => damage;
 
     void Start()
     {
@@ -41,15 +34,11 @@ public class Enemy : MonoBehaviour
         
     }
 
-    void BeginTurn()
+    public bool TakeDamage(float damage)
     {
-        Debug.Log("The enemy has started their turn!");
-        EndTurn();
-    }
+        currentHealth -= damage;
 
-    void EndTurn() 
-    {
-        OnEnemyTurnEnd?.Invoke();
-        Debug.Log("The enemy has ended their turn!");
+        if (currentHealth <= 0) return true;
+        else return false;
     }
 }
