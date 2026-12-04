@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using TMPro;
 using UI;
 using UnityEngine;
@@ -8,7 +7,7 @@ public class Inventory : MonoBehaviour
 {
 public static Inventory Singleton;
 public static InventoryItem heldItem;
-public static int Gold;
+public static int gold = 500;
 
 [SerializeField] private TextMeshProUGUI PhysicalStatText;
 [SerializeField] private TextMeshProUGUI MagicalStatText;
@@ -30,7 +29,6 @@ private PlayerObject PlayerObjectRef;
 
     private void Awake()
     {
-        
         Singleton = this;
         giveItemButton.onClick.AddListener(delegate { SpawnInventoryItem(); } );
         PlayerObjectRef = FindAnyObjectByType<PlayerObject>();

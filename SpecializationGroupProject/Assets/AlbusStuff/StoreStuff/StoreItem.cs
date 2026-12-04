@@ -1,14 +1,7 @@
-using NUnit.Framework;
-using NUnit.Framework.Internal;
-using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UI;
-using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
-using Random = UnityEngine.Random;
 
 public class StoreItem : MonoBehaviour
 {
@@ -18,6 +11,7 @@ public class StoreItem : MonoBehaviour
     [SerializeField] Image ItemImage;
     [SerializeField] TextMeshProUGUI ItemStatsText;
     [SerializeField] TextMeshProUGUI ItemCostText;
+    [SerializeField] TMP_Text goldText;
 
     private Inventory inventoryRef;
     //inventory stuff
@@ -29,6 +23,8 @@ public class StoreItem : MonoBehaviour
     private void Start()
     {
         StatText = "Physical: " + ItemToBuy.Physical + "\n" + "Magical: " + ItemToBuy.Magic + "\n" + "Defence: " + ItemToBuy.Defence;
+        TextMeshProUGUI goldTextRef = FindAnyObjectByType<TextMeshProUGUI>();
+        goldText =  goldTextRef.GetComponent<TextMeshProUGUI>();
         inventoryRef = FindAnyObjectByType<Inventory>();
         
         for (int i = 0; i < emptySlots.Length; i++)
@@ -36,6 +32,7 @@ public class StoreItem : MonoBehaviour
             InventorySlot emptySlot = inventoryRef.inventorySlots[i];
             emptySlots[i] = emptySlot;
         }
+        
         ItemImage.sprite = ItemToBuy.itemSprite;
         ItemName.text = ItemToBuy.name;
         ItemStatsText.text = StatText;
@@ -43,9 +40,11 @@ public class StoreItem : MonoBehaviour
     }
 
     public void BuyItemFunction()
-    {   if(Inventory.Gold >= ItemToBuy.Cost)
+    {   
+        GoldDisplayCode goldDisplayRef = FindAnyObjectByType<GoldDisplayCode>();
+        if(Inventory.gold >= ItemToBuy.Cost)
         {
-            Inventory.Gold -= ItemToBuy.Cost;
+            Inventory.gold -= ItemToBuy.Cost;
             for (int i = 0; i < emptySlots.Length; i++)
             {
                 if (emptySlots[i].slottedItem == null)
@@ -55,6 +54,6 @@ public class StoreItem : MonoBehaviour
                 }
             }
         }
+        goldDisplayRef.UpdateGoldAmount();
     }
-
 }

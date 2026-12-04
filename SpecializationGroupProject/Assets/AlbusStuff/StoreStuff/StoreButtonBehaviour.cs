@@ -1,10 +1,5 @@
-using NUnit.Framework;
+using TMPro;
 using UnityEngine;
-using System.Collections.Generic;
-using Random = UnityEngine.Random;
-using System.Linq;
-using UnityEditor.SceneManagement;
-using UnityEditor;
 
 public class StoreButtonBehaviour : MonoBehaviour
 {
@@ -14,6 +9,7 @@ public class StoreButtonBehaviour : MonoBehaviour
     [SerializeField] GameObject ChestplatePanel;
     [SerializeField] GameObject LeggingsPanel;
     [SerializeField] GameObject InventoryPanel;
+    [SerializeField] TMP_Text GoldText;
 
 
     public void OpenStoreFunction()
@@ -55,5 +51,21 @@ public class StoreButtonBehaviour : MonoBehaviour
         HelmetPanel.SetActive(false);
         ChestplatePanel.SetActive(false);
         LeggingsPanel.SetActive(true);
+    }
+    
+    
+    
+    public void SellItem()
+    {
+        GoldDisplayCode goldTextRef = GoldText.GetComponent<GoldDisplayCode>();
+        if(Inventory.heldItem == null) return;
+        Item soldItem = Inventory.heldItem.myItem;
+        
+        Inventory.gold += soldItem.Cost;
+        Inventory.heldItem.currentSlot.slottedItem = null;
+        Destroy(Inventory.heldItem.gameObject);
+        goldTextRef.UpdateGoldAmount();
+        //Inventory.heldItem.currentSlot = null;
+        //Inventory.heldItem = null;
     }
 }
