@@ -34,10 +34,7 @@ public class StoreItem : MonoBehaviour
         for (int i = 0; i < emptySlots.Length; i++)
         {
             InventorySlot emptySlot = inventoryRef.inventorySlots[i];
-            if (emptySlot.slotTag == SlotTag.None)
-            {
-                emptySlots[i] = emptySlot;
-            }
+            emptySlots[i] = emptySlot;
         }
         ItemImage.sprite = ItemToBuy.itemSprite;
         ItemName.text = ItemToBuy.name;
