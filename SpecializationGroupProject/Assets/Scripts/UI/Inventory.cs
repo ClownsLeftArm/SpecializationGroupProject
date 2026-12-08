@@ -82,16 +82,20 @@ private PlayerObject PlayerObjectRef;
         switch (slotTag)
         {
             case SlotTag.Head:
-                if (item == null)
-                {
-                }
+                if (item == null) return;
                 UpdateStats(item);
                 break;
             case SlotTag.Chest:
+                if (item == null) return;
+                UpdateStats(item);
                 break;
             case SlotTag.Legs:
+                if (item == null) return;
+                UpdateStats(item);
                 break;
             case SlotTag.Weapon:
+                if (item == null) return;
+                UpdateStats(item);
                 break;
         }
     }
