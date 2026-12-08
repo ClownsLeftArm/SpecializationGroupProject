@@ -1,12 +1,8 @@
-using NUnit.Framework.Constraints;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection.Metadata.Ecma335;
 using Unity.AI.Navigation;
-using UnityEditorInternal;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class ObjectGrid : MonoBehaviour
 {
@@ -30,11 +26,9 @@ public class ObjectGrid : MonoBehaviour
             //sprite.transform.localScale = new Vector3(Scale.x, Scale.z, 1) * 3;
         }
     }
-
     [SerializeField]
-    private GameObject ObjToPlace;
-    [SerializeField]
-    private Transform gridStartPos;
+    private SmartObject ObjToPlace;
+    private Transform InteractionPoint;
     [SerializeField]
     private Transform tileContainer;
     private MeshRenderer objRenderer = null;
@@ -45,6 +39,7 @@ public class ObjectGrid : MonoBehaviour
     private bool GridIsActive = true;
     private bool isOdd;
     private bool canPlace = false;
+
 
 
     //public int tilesXrow, tilesZrow;
@@ -60,6 +55,8 @@ public class ObjectGrid : MonoBehaviour
     {
         //tileSize = transform.localScale.x / tilesPerRow;
         tilesPerRow = (int)(transform.localScale.x / tileSize);
+        
+
         isOdd = tilesPerRow % 2 != 0 ? true : false;
         grid = new Tile[tilesPerRow, tilesPerRow];
         
@@ -95,13 +92,18 @@ public class ObjectGrid : MonoBehaviour
 
     private void UpdateGhostObjPos()
     {
-        if (ObjToPlace == null) 
+        if (ObjToPlace == null)             // might not refresh when switching objects..................................................
         {
             objRenderer = null;
+            InteractionPoint = null;
             return;
         }
-        
-        if (objRenderer == null) objRenderer = ObjToPlace.GetComponent<MeshRenderer>();
+
+        if (objRenderer == null || InteractionPoint == null)
+        {
+            objRenderer = ObjToPlace.GetComponent<MeshRenderer>();
+            InteractionPoint = ObjToPlace.InteractionPoint;
+        }
 
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         if(Physics.Raycast(ray, out RaycastHit hit))
@@ -125,21 +127,21 @@ public class ObjectGrid : MonoBehaviour
 
             foreach (Vector3 v in vertices)
             {
-                Vector3 snapped = GetSnappedPos(v);
-                Debug.Log("vertices: " + snapped);
+                Vector3 vertexWorldPos = ObjToPlace.transform.TransformPoint(v);
+                Vector3 snapped = GetSnappedPos(vertexWorldPos);
 
-                if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(SnappedPos))
+                if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
                 {
                     objRenderer.material.color = Color.red;
+                    canPlace = false;
                 }
             }
-
-            //ObjToPlace.GetComponent<MeshRenderer>().material.color = OccupiedTiles.Contains(SnappedPos) ? Color.red : Color.green; //expensive??
-
+            
             //to be placed at the mousePos
             ObjToPlace.transform.position = SnappedPos;
+
             //to be placed on the floor correctly
-            ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform);
+            ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
         }
 
         //placement inputn from the player
@@ -169,7 +171,7 @@ public class ObjectGrid : MonoBehaviour
 
         objRenderer.material.color = Color.grey;
         //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
-        ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform);
+        ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
         ObjToPlace = null;
         UpdateOccupiedTiles();
         PlayerSim.GetSmartObjects();
@@ -182,9 +184,18 @@ public class ObjectGrid : MonoBehaviour
 
         foreach (SmartObject obj in objects)
         {
-            Vector3 newPos = GetPlacementPos(obj.transform);
+            Vector3 newPos = GetPlacementPos(obj.transform, obj.transform.position);
             obj.transform.position = newPos;
             OccupiedTiles.Add(GetSnappedPos(newPos));
+
+            List<Vector3> vertices = obj.GetComponent<MeshFilter>().mesh.vertices.ToList();
+
+            foreach (Vector3 v in vertices)
+            {
+                Vector3 vertexWorldPos = obj.transform.TransformPoint(v);
+                Vector3 snapped = GetSnappedPos(vertexWorldPos);
+                OccupiedTiles.Add(snapped);
+            }
 
             //original
             //Vector3 newPos = GetSnappedPos(obj.transform.position);
@@ -194,11 +205,11 @@ public class ObjectGrid : MonoBehaviour
         RebuildNavMesh();
     }
 
-    private Vector3 GetPlacementPos(Transform trans)
+    private Vector3 GetPlacementPos(Transform trans, Vector3 pos)
     {
         
         Vector3 newPos;
-        newPos = GetSnappedPos(trans.position);
+        newPos = GetSnappedPos(pos);
         newPos = new Vector3(newPos.x, yPosStart * trans.localScale.y, newPos.z);
         return newPos;
     }
@@ -278,29 +289,36 @@ public class ObjectGrid : MonoBehaviour
     private Vector3 GetTileScale()
     {
         Vector3 scale = new Vector3(tileSize, .1f, tileSize);
-        //attemp at generic scaling
-        //Vector3 scale = new Vector3(transform.localScale.x / tilesPerRow/* / tileSize*/, .1f, transform.localScale.z / tilesPerRow/* / tileSize*/);
+        
         return scale;
     }
 
     public void Toggle()
     {
         GridIsActive = !GridIsActive;
+        if(ObjToPlace != null) Destroy(ObjToPlace.gameObject);
+        //ObjToPlace = null;
         tileContainer.gameObject.SetActive(GridIsActive);
     }
 
-    //private void OnDrawGizmos()
-    //{
-    //    if (grid == null) return;
-        
-    //    for (int x = 0; x < grid.GetLength(0); x++)
-    //    {
-    //        for (int z = 0; z < grid.GetLength(1); z++)
-    //        {
-    //            Tile currentTile = grid[x,z];
-    //            Gizmos.color = currentTile.isOccupied ? Color.red : Color.green;
-    //            Gizmos.DrawWireCube(currentTile.pos + Vector3.one * 1, currentTile.Scale);
-    //        }
-    //    }
-    //}
+    private void OnDrawGizmos()
+    {
+        //if (grid == null) return;
+
+        //for (int x = 0; x < grid.GetLength(0); x++)
+        //{
+        //    for (int z = 0; z < grid.GetLength(1); z++)
+        //    {
+        //        Tile currentTile = grid[x, z];
+        //        Gizmos.color = currentTile.isOccupied ? Color.red : Color.green;
+        //        Gizmos.DrawWireCube(currentTile.pos + Vector3.one * 1, currentTile.Scale);
+        //    }
+        //}
+
+        foreach(Vector3 v in TilesOnGround)
+        {
+            Gizmos.color = OccupiedTiles.Contains(v) ? Color.red : Color.green;
+            Gizmos.DrawWireCube(v, new Vector3(1, 1, 1));
+        }
+    }
 }

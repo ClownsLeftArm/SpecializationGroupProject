@@ -4,16 +4,20 @@ using System;
 public class Player : MonoBehaviour
 {
     [Header("Player Stats")]
-    [SerializeField]
-    private float damage;
-    [SerializeField]
-    private float maxHealth;
-
+    public float damage;
+    public float maxHealth;
     private float currentHealth;
 
     public float Damage => damage;
+    public float MaxHealth => maxHealth;
+    public float CurrentHealth => currentHealth;
 
     private void Start()
+    {
+        SetHealth();
+    }
+
+    public void SetHealth()
     {
         currentHealth = maxHealth;
     }
