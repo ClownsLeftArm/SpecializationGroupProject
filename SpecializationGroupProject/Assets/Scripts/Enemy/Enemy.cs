@@ -23,10 +23,12 @@ public class Enemy : MonoBehaviour
     private float armour;
 
     public float Damage => damage;
+    public float MaxHealth => maxHealth;
+    public float CurrentHealth => currentHealth;
 
-    void Start()
+    public void SetHealth()
     {
-        currentHealth = maxHealth;    
+        currentHealth = maxHealth;
     }
 
     void Update()
