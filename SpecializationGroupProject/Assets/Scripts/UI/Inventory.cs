@@ -24,13 +24,13 @@ private PlayerObject PlayerObjectRef;
 [Header("Item List")]
 [SerializeField] public Item[] items;
 
-[Header("Testing")]
-[SerializeField] Button giveItemButton;
+// [Header("Testing")]
+// [SerializeField] Button giveItemButton;
 
     private void Awake()
     {
         Singleton = this;
-        giveItemButton.onClick.AddListener(delegate { SpawnInventoryItem(); } );
+        //giveItemButton.onClick.AddListener(delegate { SpawnInventoryItem(); } );
         PlayerObjectRef = FindAnyObjectByType<PlayerObject>();
         UpdateStats();
     }

@@ -32,9 +32,12 @@ namespace UI
             //Empty old slot
             InventoryItem oldItem = slottedItem;
             slottedItem = item;
-            slottedItem.currentSlot = this;
-            slottedItem.transform.SetParent(transform);
-            slottedItem.transform.localPosition = Vector3.zero;
+            if (slottedItem != null)
+            {
+                slottedItem.currentSlot = this;
+                slottedItem.transform.SetParent(transform);
+                slottedItem.transform.localPosition = Vector3.zero;
+            }
 
             if (slotTag != SlotTag.None)
             {
