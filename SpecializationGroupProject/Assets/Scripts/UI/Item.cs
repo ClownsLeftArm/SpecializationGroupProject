@@ -1,8 +1,6 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 
-
-public enum SlotTag{None, Head, Chest, Legs, Weapon} //Defines different equipment slots
+public enum SlotTag{None, Head, Chest, Legs, Weapon, Efurniture, Hfurniture, Tfurniture} //Defines different equipment slots
 [CreateAssetMenu(fileName = "Item", menuName = "Scriptable Objects/Item")]
 public class Item : ScriptableObject
 {
@@ -18,7 +16,6 @@ public class Item : ScriptableObject
 
     void OnEnable()
     {
-        //ItemScore = TempPhys + TempMag + TempDef;
         ItemScore = (Physical * 12) + (Magic * 12) + (Defence * 12);
     }
 
