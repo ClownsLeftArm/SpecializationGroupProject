@@ -44,6 +44,17 @@ public class ExpeditionTest : MonoBehaviour
         }
     }
 
+    public void SortEquipedGear()
+    {
+        for(int i = 0;i < InvRef.equipmentSlots.Length; i++)
+        {
+            if (InvRef.inventorySlots[i].slottedItem != null)
+            {
+
+            }
+        }
+    }
+
     public void NewGearSorter()
     {
         InvRef = FindAnyObjectByType<Inventory>();

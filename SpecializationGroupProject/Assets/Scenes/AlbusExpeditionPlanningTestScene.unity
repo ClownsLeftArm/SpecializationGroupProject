@@ -641,6 +641,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3775498303402453216, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
   m_PrefabInstance: {fileID: 194378631}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &194378633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4001997981477126761, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
+  m_PrefabInstance: {fileID: 194378631}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9701568b5b24f643b8afd706607e725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -930,7 +941,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 936726033}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ExpeditionTest, Assembly-CSharp
         m_MethodName: ResetButton
         m_Mode: 1
@@ -2456,6 +2467,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3775498303402453216, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
   m_PrefabInstance: {fileID: 536454168}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &536454170 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4001997981477126761, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
+  m_PrefabInstance: {fileID: 536454168}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9701568b5b24f643b8afd706607e725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
 --- !u!1 &563278728
 GameObject:
   m_ObjectHideFlags: 0
@@ -2540,8 +2562,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 936726033}
-        m_TargetAssemblyTypeName: ExpeditionTest, Assembly-CSharp
-        m_MethodName: SortGear
+        m_TargetAssemblyTypeName: GearRatingAndRecomendation, Assembly-CSharp
+        m_MethodName: MainGearRecomendFunction
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3663,7 +3685,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SortLowest
+  m_text: Recomend Item To Equip
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3690,8 +3712,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -4964,12 +4986,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 936726031}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 392cfe7a9b012ad40ba51b9921fdcad7, type: 3}
+  m_Script: {fileID: 11500000, guid: a0de65d26480a504191dced9b45d549c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExpeditionTest
+  m_EditorClassIdentifier: Assembly-CSharp::GearRatingAndRecomendation
   TemporaryNumber: 0
-  GearList: []
-  LowestRankGearList: []
+  ItemRef: {fileID: 0}
+  EquipedItemList: []
+  InventoryItemList: []
+  LowestEquipedItem: []
+  StoreItemList: []
+  UnequipedGearSlotList: []
 --- !u!1 &936742249
 GameObject:
   m_ObjectHideFlags: 0
@@ -5111,33 +5137,8 @@ MonoBehaviour:
   ItemImage: {fileID: 1672600002}
   ItemStatsText: {fileID: 325955007}
   ItemCostText: {fileID: 645749293}
-  inventorySlots:
-  - {fileID: 1403137572}
-  - {fileID: 643805995}
-  - {fileID: 1966502452}
-  - {fileID: 534564506}
-  - {fileID: 1631750467}
-  - {fileID: 1913927114}
-  - {fileID: 285171712}
-  - {fileID: 700115788}
-  - {fileID: 1467520958}
-  - {fileID: 1602724298}
-  - {fileID: 747810272}
-  - {fileID: 145674837}
-  - {fileID: 1225758591}
-  - {fileID: 987314158}
-  - {fileID: 2024506993}
-  - {fileID: 2052050967}
-  - {fileID: 1097580810}
-  - {fileID: 1755776485}
-  - {fileID: 470089078}
-  - {fileID: 1495753709}
-  - {fileID: 1924055084}
-  - {fileID: 1455640760}
-  - {fileID: 815531059}
-  - {fileID: 1495160716}
+  goldText: {fileID: 0}
   itemPrefab: {fileID: 3946946508127132063, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
-  TheInventory: {fileID: 1597318010}
 --- !u!114 &944936988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7693,7 +7694,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldDisplayCode
   GoldText: {fileID: 1210774884}
-  Inventory: {fileID: 1597318010}
 --- !u!114 &1225758591 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4001997981477126761, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
@@ -8361,7 +8361,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 936726033}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ExpeditionTest, Assembly-CSharp
         m_MethodName: NewGearSorter
         m_Mode: 1
@@ -9015,6 +9015,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3775498303402453216, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
   m_PrefabInstance: {fileID: 1453724653}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1453724655 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4001997981477126761, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
+  m_PrefabInstance: {fileID: 1453724653}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9701568b5b24f643b8afd706607e725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
 --- !u!1001 &1455640757
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10106,7 +10117,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 110a9f30145f11d45981d0dd0f9536bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  Gold: 56
   PhysicalStatText: {fileID: 1964906981}
   MagicalStatText: {fileID: 932176400}
   DefenceStatText: {fileID: 1813168736}
@@ -10122,6 +10132,24 @@ MonoBehaviour:
   - {fileID: 1467520958}
   - {fileID: 1602724298}
   - {fileID: 747810272}
+  - {fileID: 145674837}
+  - {fileID: 1225758591}
+  - {fileID: 987314158}
+  - {fileID: 2024506993}
+  - {fileID: 2052050967}
+  - {fileID: 1097580810}
+  - {fileID: 1755776485}
+  - {fileID: 470089078}
+  - {fileID: 1495753709}
+  - {fileID: 1924055084}
+  - {fileID: 1455640760}
+  - {fileID: 815531059}
+  - {fileID: 1495160716}
+  equipmentSlots:
+  - {fileID: 194378633}
+  - {fileID: 1453724655}
+  - {fileID: 2058513211}
+  - {fileID: 536454170}
   draggablesTransform: {fileID: 712213185}
   itemPrefab: {fileID: 3946946508127132063, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
   items:
@@ -10906,33 +10934,8 @@ MonoBehaviour:
   ItemImage: {fileID: 592576036}
   ItemStatsText: {fileID: 1650213479}
   ItemCostText: {fileID: 1099767834}
-  inventorySlots:
-  - {fileID: 1403137572}
-  - {fileID: 643805995}
-  - {fileID: 1966502452}
-  - {fileID: 534564506}
-  - {fileID: 1631750467}
-  - {fileID: 1913927114}
-  - {fileID: 285171712}
-  - {fileID: 700115788}
-  - {fileID: 1467520958}
-  - {fileID: 1602724298}
-  - {fileID: 747810272}
-  - {fileID: 145674837}
-  - {fileID: 1225758591}
-  - {fileID: 987314158}
-  - {fileID: 2024506993}
-  - {fileID: 2052050967}
-  - {fileID: 1097580810}
-  - {fileID: 1755776485}
-  - {fileID: 470089078}
-  - {fileID: 1495753709}
-  - {fileID: 1924055084}
-  - {fileID: 1455640760}
-  - {fileID: 815531059}
-  - {fileID: 1495160716}
+  goldText: {fileID: 0}
   itemPrefab: {fileID: 3946946508127132063, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
-  TheInventory: {fileID: 1597318010}
 --- !u!1 &1672600001
 GameObject:
   m_ObjectHideFlags: 0
@@ -11990,33 +11993,8 @@ MonoBehaviour:
   ItemImage: {fileID: 96203706}
   ItemStatsText: {fileID: 454366226}
   ItemCostText: {fileID: 1124719060}
-  inventorySlots:
-  - {fileID: 1403137572}
-  - {fileID: 643805995}
-  - {fileID: 1966502452}
-  - {fileID: 534564506}
-  - {fileID: 1631750467}
-  - {fileID: 1913927114}
-  - {fileID: 285171712}
-  - {fileID: 700115788}
-  - {fileID: 1467520958}
-  - {fileID: 1602724298}
-  - {fileID: 747810272}
-  - {fileID: 145674837}
-  - {fileID: 1225758591}
-  - {fileID: 987314158}
-  - {fileID: 2024506993}
-  - {fileID: 2052050967}
-  - {fileID: 1097580810}
-  - {fileID: 1755776485}
-  - {fileID: 470089078}
-  - {fileID: 1495753709}
-  - {fileID: 1924055084}
-  - {fileID: 1455640760}
-  - {fileID: 815531059}
-  - {fileID: 1495160716}
+  goldText: {fileID: 0}
   itemPrefab: {fileID: 3946946508127132063, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
-  TheInventory: {fileID: 1597318010}
 --- !u!114 &1808489668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12453,10 +12431,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoreButtonBehaviour
   StorePanel: {fileID: 936742249}
-  WeaponList: {fileID: 1290578318}
-  HelmetList: {fileID: 1542484333}
-  ChestplateList: {fileID: 1674757303}
-  BootList: {fileID: 1011704200}
+  WeaponsPanel: {fileID: 0}
+  HelmetPanel: {fileID: 0}
+  ChestplatePanel: {fileID: 0}
+  LeggingsPanel: {fileID: 0}
+  InventoryPanel: {fileID: 0}
+  GoldText: {fileID: 0}
 --- !u!1 &1910558909
 GameObject:
   m_ObjectHideFlags: 0
@@ -13198,33 +13178,8 @@ MonoBehaviour:
   ItemImage: {fileID: 643743245}
   ItemStatsText: {fileID: 1176006263}
   ItemCostText: {fileID: 919042139}
-  inventorySlots:
-  - {fileID: 1403137572}
-  - {fileID: 643805995}
-  - {fileID: 1966502452}
-  - {fileID: 534564506}
-  - {fileID: 1631750467}
-  - {fileID: 1913927114}
-  - {fileID: 285171712}
-  - {fileID: 700115788}
-  - {fileID: 1467520958}
-  - {fileID: 1602724298}
-  - {fileID: 747810272}
-  - {fileID: 145674837}
-  - {fileID: 1225758591}
-  - {fileID: 987314158}
-  - {fileID: 2024506993}
-  - {fileID: 2052050967}
-  - {fileID: 1097580810}
-  - {fileID: 1755776485}
-  - {fileID: 470089078}
-  - {fileID: 1495753709}
-  - {fileID: 1924055084}
-  - {fileID: 1455640760}
-  - {fileID: 815531059}
-  - {fileID: 1495160716}
+  goldText: {fileID: 0}
   itemPrefab: {fileID: 3946946508127132063, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}
-  TheInventory: {fileID: 1597318010}
 --- !u!114 &1963984869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14041,6 +13996,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3775498303402453216, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
   m_PrefabInstance: {fileID: 2058513209}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2058513211 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4001997981477126761, guid: 1af488d8af30c9e4cb3788e5cd40ad85, type: 3}
+  m_PrefabInstance: {fileID: 2058513209}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9701568b5b24f643b8afd706607e725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
