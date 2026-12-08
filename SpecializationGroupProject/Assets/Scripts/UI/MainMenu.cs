@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,6 +5,8 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] Button button;
+    [SerializeField] GameObject mainMenuPanel;
+    [SerializeField] GameObject storePanel;
 
     private void Awake()
     {
@@ -14,7 +15,9 @@ public class MainMenu : MonoBehaviour
     
     public void StartGame()
     {
-        SceneManager.LoadScene("SampleScene");
+        mainMenuPanel.SetActive(false);
+        storePanel.SetActive(true);
+        //SceneManager.LoadScene("SampleScene");
     }
 
     public void QuitGame()

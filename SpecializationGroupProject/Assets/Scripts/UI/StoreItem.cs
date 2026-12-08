@@ -23,8 +23,8 @@ public class StoreItem : MonoBehaviour
     private void Start()
     {
         StatText = "Physical: " + ItemToBuy.Physical + "\n" + "Magical: " + ItemToBuy.Magic + "\n" + "Defence: " + ItemToBuy.Defence;
-        TextMeshProUGUI goldTextRef = FindAnyObjectByType<TextMeshProUGUI>();
-        goldText =  goldTextRef.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI goldTextRef = GameObject.Find("GoldText").GetComponent<TextMeshProUGUI>();
+        goldText =  goldTextRef;
         inventoryRef = FindAnyObjectByType<Inventory>();
         
         for (int i = 0; i < emptySlots.Length; i++)
@@ -37,6 +37,7 @@ public class StoreItem : MonoBehaviour
         ItemName.text = ItemToBuy.name;
         ItemStatsText.text = StatText;
         ItemCostText.text = ItemToBuy.Cost + "Gold";
+        goldText.text = goldText.text;
     }
 
     public void BuyItemFunction()
