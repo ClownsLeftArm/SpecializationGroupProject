@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class SmartObject : MonoBehaviour
@@ -6,17 +7,14 @@ public class SmartObject : MonoBehaviour
 
     public ActionData[] actions;
     public Transform InteractionPoint;
-    private HashSet<Vector3> edgePositions;
+    
     private void Start()
     {
         //SetInteractionPointPos();
-
+        transform.localScale = transform.localScale * 0.99f; //to avoid the object being e.g exactly 4 and occuping tiles its not overlapping
     }
 
-    private void GetEdgeVertex()
-    {
-
-    }
+    
 
     //private void SetInteractionPointPos()
     //{
@@ -24,6 +22,20 @@ public class SmartObject : MonoBehaviour
     //    InteractionPoint.position = newPos;
     //}
 
-
+    private void OnDrawGizmos()
+    {
+        Vector3 start = transform.position;
+        for (int i = -1; i <= 1; i++)
+        {
+            for (int j = -1; j <= 1; j++)
+            {
+                //if (i == 0 && j == 0) continue;
+                if (math.abs(i) == math.abs(j)) continue;
+                Vector3 newEdge = new Vector3(start.x + transform.localScale.x/2 * i, start.y, start.z + transform.localScale.z/2 * j);
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawSphere(newEdge, .25f);
+            }
+        }
+    }
 
 }
