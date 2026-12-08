@@ -43,6 +43,7 @@ public class BattleSystem : MonoBehaviour
 
     Player playerUnit;
     Enemy enemyUnit;
+    int lootedGold;
 
     [SerializeField]
     List<Message> messageList = new List<Message>();
@@ -80,6 +81,7 @@ public class BattleSystem : MonoBehaviour
 
     public void EnterDungeon(DungeonTierDecision chosenTier)
     {
+        dungeonTier = chosenTier.dungeonTier;
         StartBattle(dungeonTier);
     }
 
@@ -90,7 +92,7 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator PlayerAttack()
     {
-        SendMessageToLog("The player attacks " + enemyUnit.enemyName + "!", Color.lightBlue);
+        SendMessageToLog("The Player attacks " + enemyUnit.enemyName + "!", Color.lightBlue);
 
         yield return new WaitForSeconds(1f);
 
@@ -102,10 +104,35 @@ public class BattleSystem : MonoBehaviour
 
         if (isDead)
         {
-            defeatedEnemies.Add(tier1Enemies[0]);
-            tier1Enemies.RemoveAt(0);
+            SendMessageToLog("The Player has defeated " + enemyUnit.enemyName, Color.orange);
 
-            if (tier1Enemies.Count == 0)
+            switch (dungeonTier)
+            {
+                case DungeonTier.Tier1:
+
+                    lootedGold += tier1Enemies[0].GetGold;
+                    Debug.Log(lootedGold);
+                    defeatedEnemies.Add(tier1Enemies[0]);
+                    tier1Enemies.RemoveAt(0);
+
+                    break;
+                case DungeonTier.Tier2:
+
+                    lootedGold += tier2Enemies[0].GetGold;
+                    defeatedEnemies.Add(tier2Enemies[0]);
+                    tier2Enemies.RemoveAt(0);
+
+                    break;
+                case DungeonTier.Tier3:
+
+                    lootedGold += tier3Enemies[0].GetGold;
+                    defeatedEnemies.Add(tier3Enemies[0]);
+                    tier3Enemies.RemoveAt(0);
+
+                    break;
+            }
+
+            if (tier1Enemies.Count <= 0 || tier2Enemies.Count <= 0 || tier3Enemies.Count <= 0)
             {
                 state = BattleState.Won;
                 EndBattle();
@@ -161,6 +188,11 @@ public class BattleSystem : MonoBehaviour
         {
             SendMessageToLog("You lost the battle ;(", Color.darkRed);
         }
+
+        SendMessageToLog("You collected " + lootedGold + " gold coins!", Color.yellow);
+        Inventory.gold += lootedGold;
+        lootedGold = 0;
+        playerUnit.SetHealth();
 
         dungeonButton.SetActive(true);
 

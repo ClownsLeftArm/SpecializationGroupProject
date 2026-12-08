@@ -14,6 +14,11 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
+        SetHealth();
+    }
+
+    public void SetHealth()
+    {
         currentHealth = maxHealth;
     }
 
