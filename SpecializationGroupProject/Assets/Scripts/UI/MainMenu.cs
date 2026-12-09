@@ -4,19 +4,15 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] Button button;
     [SerializeField] GameObject mainMenuPanel;
     [SerializeField] GameObject storePanel;
-
-    private void Awake()
-    {
-        GetComponentInChildren<Button>();
-    }
+    [SerializeField] GameObject gameplayPanel;
     
     public void StartGame()
     {
         mainMenuPanel.SetActive(false);
-        storePanel.SetActive(true);
+        gameplayPanel.SetActive(true);
+        //storePanel.SetActive(true);
         //SceneManager.LoadScene("SampleScene");
     }
 
@@ -29,5 +25,17 @@ public class MainMenu : MonoBehaviour
     public void OpenSettings()
     {
         
+    }
+
+    public void OpenStore()
+    {
+        gameplayPanel.SetActive(false);
+        storePanel.SetActive(true);
+    }
+
+    public void CloseStore()
+    {
+        storePanel.SetActive(false);
+        gameplayPanel.SetActive(true);
     }
 }

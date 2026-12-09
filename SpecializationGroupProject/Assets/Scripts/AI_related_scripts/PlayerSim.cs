@@ -32,7 +32,6 @@ public class PlayerSim : MonoBehaviour
 
     private NavMeshAgent agent;
     private static List<SmartObject> smartObjects = new();
-    private Dictionary<NeedType, float> needs = new Dictionary<NeedType, float>();
     private State currentState;
     private GlobalState currentGlobalState;
     private Vector3 currentDestination;
@@ -45,6 +44,7 @@ public class PlayerSim : MonoBehaviour
     public float needEmergencyThreshold = 15f;
     public float patrolRadius = 20f;
     public float minDistanceUntilReached = 10f;
+    public Dictionary<NeedType, float> needs = new Dictionary<NeedType, float>();
     public NeedType[] needTypes;
 
     private void Awake()
@@ -278,18 +278,18 @@ public class PlayerSim : MonoBehaviour
         
     }
 
-    private void OnGUI()
-    {
-        int offsetIndex = 0;
-
-        GUI.Label(new Rect(10, 10, 1000, 100), $"State: {currentState}");
-
-        int startPos = 100;
-        foreach (NeedType n in needTypes)
-        {
-            offsetIndex++;
-            GUI.Label(new Rect(10, startPos + 20 * offsetIndex, 1000, 100), $"{n.name}: {needs[n]}");
-        }
-    }
+    // private void OnGUI()
+    // {
+    //     int offsetIndex = 0;
+    //
+    //     GUI.Label(new Rect(10, 10, 1000, 100), $"State: {currentState}");
+    //
+    //     int startPos = 100;
+    //     foreach (NeedType n in needTypes)
+    //     {
+    //         offsetIndex++;
+    //         GUI.Label(new Rect(10, startPos + 20 * offsetIndex, 1000, 100), $"{n.name}: {needs[n]}");
+    //     }
+    // }
 
 }
