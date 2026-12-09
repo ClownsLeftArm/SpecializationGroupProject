@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.AI.Navigation;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class ObjectGrid : MonoBehaviour
@@ -87,6 +88,7 @@ public class ObjectGrid : MonoBehaviour
     void Update()
     {
         if (!GridIsActive) return;
+        
         UpdateGhostObjPos();
     }
 
@@ -113,18 +115,17 @@ public class ObjectGrid : MonoBehaviour
             
             if (!TilesOnGround.Contains(SnappedPos) || OccupiedTiles.Contains(SnappedPos))
             {
-                objRenderer.material.color = Color.red;
+                //objRenderer.material.color = Color.red;
                 canPlace = false;
             }
             else
             {
-                objRenderer.material.color = Color.green;
+                //objRenderer.material.color = Color.green;
                 canPlace = true;
             }
 
             // loop all the verticies to check if it overlapps with a occupied tile or is out of bounds
             List<Vector3> vertices = ObjToPlace.GetComponent<MeshFilter>().mesh.vertices.ToList();
-
             foreach (Vector3 v in vertices)
             {
                 Vector3 vertexWorldPos = ObjToPlace.transform.TransformPoint(v);
@@ -132,11 +133,25 @@ public class ObjectGrid : MonoBehaviour
 
                 if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
                 {
-                    objRenderer.material.color = Color.red;
+                    //objRenderer.material.color = Color.red;
                     canPlace = false;
                 }
             }
-            
+
+            // loop edges
+            List<Vector3> edges = new();
+            edges.AddRange(GetEdgeVertex(ObjToPlace.gameObject));
+            foreach (Vector3 e in edges)
+            {
+                Vector3 snapped = GetSnappedPos(e);
+                if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
+                {
+                    //objRenderer.material.color = Color.red;
+                    canPlace = false;
+                }
+
+            }
+
             //to be placed at the mousePos
             ObjToPlace.transform.position = SnappedPos;
 
@@ -145,9 +160,10 @@ public class ObjectGrid : MonoBehaviour
         }
 
         //placement inputn from the player
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(1))
         {
             PlaceObj();
+            return;
         }
         if (Input.GetKeyDown(KeyCode.Q))
         {
@@ -157,18 +173,32 @@ public class ObjectGrid : MonoBehaviour
         {
             ObjToPlace.transform.eulerAngles += new Vector3(0, transform.localEulerAngles.y + 90, 0);
         }
+
+        objRenderer.material.color = canPlace ? Color.green : Color.red;
+    }
+
+    private HashSet<Vector3> GetEdgeVertex(GameObject obj)
+    {
+        HashSet<Vector3> edgePositions = new();
+        Vector3 start = obj.transform.position;
+        for (int i = -1; i <= 1; i++)
+        {
+            for (int j = -1; j <= 1; j++)
+            {
+                //if (i == 0 && j == 0) continue;
+                if (math.abs(i) == math.abs(j)) continue;
+                Vector3 newEdge = new Vector3(start.x + obj.transform.localScale.x / 2 * i, start.y, start.z + obj.transform.localScale.z / 2 * j);
+                edgePositions.Add(newEdge);
+            }
+        }
+
+        return edgePositions;
     }
 
     private void PlaceObj()
     {
-
-        //check so the tile and all the neigbouring tile are not occupied
-        // the interaction point on the objToBePlaced need to be in a reaceble spot for the player
-
         if (!canPlace) return;
         
-        //add allt the tiles that the obj is overlapping to the occupied tiles hashmap
-
         objRenderer.material.color = Color.grey;
         //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
         ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
@@ -189,7 +219,6 @@ public class ObjectGrid : MonoBehaviour
             OccupiedTiles.Add(GetSnappedPos(newPos));
 
             List<Vector3> vertices = obj.GetComponent<MeshFilter>().mesh.vertices.ToList();
-
             foreach (Vector3 v in vertices)
             {
                 Vector3 vertexWorldPos = obj.transform.TransformPoint(v);
@@ -197,10 +226,17 @@ public class ObjectGrid : MonoBehaviour
                 OccupiedTiles.Add(snapped);
             }
 
-            //original
-            //Vector3 newPos = GetSnappedPos(obj.transform.position);
-            //obj.transform.position = new Vector3(newPos.x, yPosStart * obj.transform.localScale.y, newPos.z);
-            //OccupiedTiles.Add(GetSnappedPos(newPos));
+            // loop edges
+            List<Vector3> edges = new();
+            edges.AddRange(GetEdgeVertex(obj.gameObject));
+            foreach(Vector3 e in edges)
+            {
+                Vector3 snapped = GetSnappedPos(e);
+                Debug.Log("original: " + e);
+                Debug.Log("snapped: " + snapped);
+                OccupiedTiles.Add(snapped);
+            }
+            
         }
         RebuildNavMesh();
     }
@@ -228,18 +264,6 @@ public class ObjectGrid : MonoBehaviour
 
     private void CreateGrid()
     {
-
-
-        //for (int x = 0; x < grid.GetLength(0); x++)
-        //{
-        //    for (int z = 0; z < grid.GetLength(1); z++)
-        //    {
-        //        Tile newTile = new Tile(false, GetSnappedPos(GetTilePos(x, z) + gridStartPos.position + Vector3.one), GetTileScale(), tileContainer);
-        //        grid[x, z] = newTile;
-        //    }
-
-        //}
-
         //Debug.Log("is odd = " + isOdd);
         if (isOdd)
         {
@@ -250,7 +274,7 @@ public class ObjectGrid : MonoBehaviour
                 {
                     Vector3 TilePos = GetSnappedPos(GetTilePos(x, z));
                     TilesOnGround.Add(TilePos);
-                    Tile newTile = new Tile(false, TilePos /* + gridStartPos.position*/ /*+ Vector3.one*/, GetTileScale(), tileContainer);
+                    Tile newTile = new Tile(false, TilePos/* + transform.position*//* + gridStartPos.position*/ /*+ Vector3.one*/, GetTileScale(), tileContainer);
                     //Debug.Log($"x: {x + tilesPerRow / 2}, z: {z + tilesPerRow / 2}");
                     grid[x + tilesPerRow / 2, z + tilesPerRow / 2] = newTile;
                 }
@@ -265,14 +289,11 @@ public class ObjectGrid : MonoBehaviour
                 {
                     Vector3 TilePos = GetSnappedPos(GetTilePos(x, z));
                     TilesOnGround.Add(TilePos);
-                    Tile newTile = new Tile(false, TilePos/* + gridStartPos.position*/ /*+ Vector3.one*/, GetTileScale(), tileContainer);
+                    Tile newTile = new Tile(false, TilePos/* + transform.position*//* + gridStartPos.position*/ /*+ Vector3.one*/, GetTileScale(), tileContainer);
                     grid[x + tilesPerRow / 2, z + tilesPerRow / 2] = newTile;
                 }
             }
         }
-
-
-
     }
 
     public void RebuildNavMesh()
@@ -299,6 +320,12 @@ public class ObjectGrid : MonoBehaviour
         if(ObjToPlace != null) Destroy(ObjToPlace.gameObject);
         //ObjToPlace = null;
         tileContainer.gameObject.SetActive(GridIsActive);
+    }
+
+    public void SelectObj(GameObject obj)
+    {
+        GameObject newObj = Instantiate(obj, new Vector3(0, 0, 0), quaternion.identity); 
+        ObjToPlace = newObj.GetComponent<SmartObject>();
     }
 
     private void OnDrawGizmos()

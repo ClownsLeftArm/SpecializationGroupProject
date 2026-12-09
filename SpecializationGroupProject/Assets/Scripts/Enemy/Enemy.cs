@@ -17,7 +17,7 @@ public class Enemy : MonoBehaviour
 
     [Header("Enemy Drops")]
     [SerializeField]
-    private float gold;
+    int gold;
 
     private float currentHealth;
     private float armour;
@@ -25,6 +25,7 @@ public class Enemy : MonoBehaviour
     public float Damage => damage;
     public float MaxHealth => maxHealth;
     public float CurrentHealth => currentHealth;
+    public int GetGold => gold;
 
     public void SetHealth()
     {
