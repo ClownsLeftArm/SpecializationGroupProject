@@ -7,14 +7,24 @@ public class SmartObject : MonoBehaviour
 
     public ActionData[] actions;
     public Transform InteractionPoint;
-    
+    public GameObject Body;
+    public GameObject Arrow;
+    public bool isPlaced = false;
     private void Start()
     {
         //SetInteractionPointPos();
+
         transform.localScale = transform.localScale * 0.99f; //to avoid the object being e.g exactly 4 and occuping tiles its not overlapping
     }
 
-    
+    public void OnPlacement()
+    {
+        if (Arrow && isPlaced)
+        {
+            Destroy(Arrow);
+        }
+        
+    }
 
     //private void SetInteractionPointPos()
     //{
@@ -31,11 +41,13 @@ public class SmartObject : MonoBehaviour
             {
                 //if (i == 0 && j == 0) continue;
                 if (math.abs(i) == math.abs(j)) continue;
-                Vector3 newEdge = new Vector3(start.x + transform.localScale.x/2 * i, start.y, start.z + transform.localScale.z/2 * j);
+                Vector3 newEdge = new Vector3(start.x + Body.transform.localScale.x/2 * i, start.y, start.z + Body.transform.localScale.z/2 * j);
                 Gizmos.color = Color.yellow;
                 Gizmos.DrawSphere(newEdge, .25f);
             }
         }
+        
+        Gizmos.DrawSphere(InteractionPoint.position, .5f);
     }
 
 }
