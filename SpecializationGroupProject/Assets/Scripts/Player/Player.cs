@@ -1,32 +1,34 @@
 using UnityEngine;
-using System;
 
-public class Player : MonoBehaviour
+namespace Player
 {
-    [Header("Player Stats")]
-    public float damage;
-    public float maxHealth;
-    private float currentHealth;
-
-    public float Damage => damage;
-    public float MaxHealth => maxHealth;
-    public float CurrentHealth => currentHealth;
-
-    private void Start()
+    public class Player : MonoBehaviour
     {
-        SetHealth();
-    }
+        [Header("Player Stats")]
+        public float damage;
+        public float maxHealth;
+        private float currentHealth;
 
-    public void SetHealth()
-    {
-        currentHealth = maxHealth;
-    }
+        public float Damage => damage;
+        public float MaxHealth => maxHealth;
+        public float CurrentHealth => currentHealth;
 
-    public bool TakeDamage(float damage)
-    {
-        currentHealth -= damage;
+        private void Start()
+        {
+            SetHealth();
+        }
 
-        if (currentHealth <= 0) return true;
-        else return false;
+        public void SetHealth()
+        {
+            currentHealth = maxHealth;
+        }
+
+        public bool TakeDamage(float damage)
+        {
+            currentHealth -= damage;
+
+            if (currentHealth <= 0) return true;
+            else return false;
+        }
     }
 }

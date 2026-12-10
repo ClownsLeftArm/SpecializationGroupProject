@@ -41,7 +41,7 @@ public class BattleSystem : MonoBehaviour
     public GameObject textObject;
     public GameObject dungeonButton;
 
-    Player playerUnit;
+    Player.Player playerUnit;
     Enemy enemyUnit;
     int lootedGold;
 
@@ -57,7 +57,7 @@ public class BattleSystem : MonoBehaviour
     {
         SendMessageToLog("You have entered the dungeon!", Color.lightBlue);
 
-        playerUnit = player.GetComponent<Player>();
+        playerUnit = player.GetComponent<Player.Player>();
 
         switch (dungeonTier)
         {
