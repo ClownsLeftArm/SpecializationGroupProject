@@ -5,6 +5,7 @@ using System.Linq;
 using System;
 using System.Collections;
 using System.Reflection;
+using UI;
 
 public class PlayerSim : MonoBehaviour
 {
@@ -33,12 +34,13 @@ public class PlayerSim : MonoBehaviour
     private NavMeshAgent agent;
     private List<SmartObject> smartObjects = new();
     private State currentState;
-    private GlobalState currentGlobalState;
+    public GlobalState currentGlobalState;
     private Vector3 currentDestination;
     private NeedsChoice currentChoice;
     private float timeInState = 0f;
     private float pickIntervallCounter = 0f;
     private float distanceFallof = 1;
+    private MainMenu mainMenuRef;
 
     public float minAcceptableScore = 5f;
     public float needEmergencyThreshold = 15f;
@@ -59,6 +61,7 @@ public class PlayerSim : MonoBehaviour
     {
         currentGlobalState = GlobalState.HomeState;
         agent = GetComponent<NavMeshAgent>();
+        mainMenuRef = FindAnyObjectByType<MainMenu>();
         GetSmartObjects();
         EnterState(State.Roam);
         GetNewRandomPosition();
@@ -77,7 +80,12 @@ public class PlayerSim : MonoBehaviour
                 NeedsDecay();
                 break;
             case GlobalState.DungeonState:
-
+                if (Arrived())
+                {
+                    mainMenuRef.OpenDungeonSelectMenu();
+                    this.gameObject.SetActive(false);
+                    Debug.Log("Dungeon Select");
+                }
                 break;
         }
 

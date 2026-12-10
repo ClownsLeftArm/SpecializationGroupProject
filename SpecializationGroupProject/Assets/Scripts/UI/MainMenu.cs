@@ -8,6 +8,7 @@ namespace UI
         [SerializeField] GameObject storePanel;
         [SerializeField] GameObject gameplayPanel;
         [SerializeField] GameObject dungeonPanel;
+        [SerializeField] GameObject dungeonSelectPanel;
         private PlayerSim playerSimRef;
         [SerializeField] GameObject dungeonDoor;
 
@@ -53,7 +54,14 @@ namespace UI
 
         public void HeadToDungeon()
         {
-            //playerSimRef.
+            playerSimRef.currentGlobalState = PlayerSim.GlobalState.DungeonState;
+            playerSimRef.MoveTo(dungeonDoor.transform.position, PlayerSim.State.Idle);
+        }
+
+        public void OpenDungeonSelectMenu()
+        {
+         gameplayPanel.SetActive(false);
+         dungeonSelectPanel.SetActive(true);
         }
     }
 }
