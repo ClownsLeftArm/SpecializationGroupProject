@@ -4,12 +4,20 @@ using System;
 public class Player : MonoBehaviour
 {
     [Header("Player Stats")]
-    public float damage;
+    [Space]
+    public int minPhysicalDamage;
+    public int maxPhysicalDamage;
+    public int minMagicalDamage;
+    public int maxMagicalDamage;
     public float maxHealth;
+    public int magicalResistance;
+    public int physicalResistance;
     private float currentHealth;
 
-    public float Damage => damage;
-    public float MaxHealth => maxHealth;
+    [HideInInspector]
+    public int dealtPhysicalDamage;
+    [HideInInspector]
+    public int dealtMagicalDamage;
     public float CurrentHealth => currentHealth;
 
     private void Start()
@@ -22,11 +30,31 @@ public class Player : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    public bool TakeDamage(float damage)
+    public bool TakeDamage(int physicalDamage, int magicalDamage)
     {
-        currentHealth -= damage;
+        int finalDamage = 0;
+        finalDamage = CalculateMagicalDamage(magicalDamage) + CalculatePhysicalDamage(physicalDamage);
+        currentHealth -= finalDamage;
 
         if (currentHealth <= 0) return true;
         else return false;
+    }
+    
+    public int CalculatePhysicalDamage(int physicalDamage)
+    {
+        physicalDamage -= physicalResistance;
+        int finalPhysicalDamage = Mathf.Clamp(physicalDamage, 0, 99999);
+        dealtPhysicalDamage = finalPhysicalDamage;
+
+        return finalPhysicalDamage;
+    }
+
+    public int CalculateMagicalDamage(int magicalDamage)
+    {
+        magicalDamage -= magicalResistance;
+        int finalMagicalDamage = Mathf.Clamp(magicalDamage, 0, 99999);
+        dealtMagicalDamage = finalMagicalDamage;
+
+        return finalMagicalDamage;
     }
 }
