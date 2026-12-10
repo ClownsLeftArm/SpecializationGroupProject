@@ -9,7 +9,7 @@ using System.Reflection;
 public class PlayerSim : MonoBehaviour
 {
 
-    private enum State
+    public enum State
     {
         Idle,
         Roam,
@@ -17,7 +17,7 @@ public class PlayerSim : MonoBehaviour
         PerformingAction
     }
 
-    private enum GlobalState
+    public enum GlobalState
     {
         HomeState,
         DungeonState
@@ -31,7 +31,7 @@ public class PlayerSim : MonoBehaviour
     }
 
     private NavMeshAgent agent;
-    private static List<SmartObject> smartObjects = new();
+    private List<SmartObject> smartObjects = new();
     private State currentState;
     private GlobalState currentGlobalState;
     private Vector3 currentDestination;
@@ -80,6 +80,8 @@ public class PlayerSim : MonoBehaviour
 
                 break;
         }
+
+        if (currentGlobalState == GlobalState.DungeonState) return;
 
         switch (currentState)
         {
@@ -249,7 +251,7 @@ public class PlayerSim : MonoBehaviour
         return false;
     }
 
-    private void MoveTo(Vector3 pos, State state)
+    public void MoveTo(Vector3 pos, State state)
     {
         EnterState(state);
         currentDestination = pos;
@@ -265,10 +267,16 @@ public class PlayerSim : MonoBehaviour
     }
 
 
-    public static void GetSmartObjects()
+    public void GetSmartObjects()
     {
         smartObjects.Clear();
-        smartObjects.AddRange(FindObjectsByType<SmartObject>().ToList());
+        //smartObjects.AddRange(FindObjectsByType<SmartObject>().ToList());
+        List<SmartObject> objects = FindObjectsByType<SmartObject>().ToList();
+        foreach(SmartObject obj in objects)
+        {
+            if (!obj.isPlaced) continue;
+            smartObjects.Add(obj);  
+        }
     }
 
     private void OnDrawGizmos()
