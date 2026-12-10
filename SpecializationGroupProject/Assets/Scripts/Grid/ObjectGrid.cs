@@ -40,7 +40,7 @@ public class ObjectGrid : MonoBehaviour
     private bool GridIsActive = true;
     private bool isOdd;
     private bool canPlace = false;
-
+    private PlayerSim playerSim;
 
 
     //public int tilesXrow, tilesZrow;
@@ -74,6 +74,7 @@ public class ObjectGrid : MonoBehaviour
     void Start()
     {
         surface = GetComponent<NavMeshSurface>();
+        playerSim = FindAnyObjectByType<PlayerSim>();
         CreateGrid();
         UpdateOccupiedTiles();
         
@@ -90,6 +91,7 @@ public class ObjectGrid : MonoBehaviour
         if (!GridIsActive) return;
         
         UpdateGhostObjPos();
+        PlayerInput();
     }
 
     private void UpdateGhostObjPos()
@@ -103,7 +105,7 @@ public class ObjectGrid : MonoBehaviour
 
         if (objRenderer == null || InteractionPoint == null)
         {
-            objRenderer = ObjToPlace.GetComponent<MeshRenderer>();
+            objRenderer = ObjToPlace.Body.GetComponent<MeshRenderer>();
             InteractionPoint = ObjToPlace.InteractionPoint;
         }
 
@@ -112,45 +114,9 @@ public class ObjectGrid : MonoBehaviour
         {
             Vector3 hitPos = hit.point;
             Vector3 SnappedPos = GetSnappedPos(hitPos);
-            
-            if (!TilesOnGround.Contains(SnappedPos) || OccupiedTiles.Contains(SnappedPos))
-            {
-                //objRenderer.material.color = Color.red;
-                canPlace = false;
-            }
-            else
-            {
-                //objRenderer.material.color = Color.green;
-                canPlace = true;
-            }
+            Vector3 SnappedInteractionPos = GetSnappedPos(ObjToPlace.InteractionPoint.position);
 
-            // loop all the verticies to check if it overlapps with a occupied tile or is out of bounds
-            List<Vector3> vertices = ObjToPlace.GetComponent<MeshFilter>().mesh.vertices.ToList();
-            foreach (Vector3 v in vertices)
-            {
-                Vector3 vertexWorldPos = ObjToPlace.transform.TransformPoint(v);
-                Vector3 snapped = GetSnappedPos(vertexWorldPos);
-
-                if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
-                {
-                    //objRenderer.material.color = Color.red;
-                    canPlace = false;
-                }
-            }
-
-            // loop edges
-            List<Vector3> edges = new();
-            edges.AddRange(GetEdgeVertex(ObjToPlace.gameObject));
-            foreach (Vector3 e in edges)
-            {
-                Vector3 snapped = GetSnappedPos(e);
-                if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
-                {
-                    //objRenderer.material.color = Color.red;
-                    canPlace = false;
-                }
-
-            }
+            canPlace = CheckCanPlace(SnappedPos, SnappedInteractionPos);
 
             //to be placed at the mousePos
             ObjToPlace.transform.position = SnappedPos;
@@ -159,52 +125,83 @@ public class ObjectGrid : MonoBehaviour
             ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
         }
 
-        //placement inputn from the player
+        objRenderer.material.color = canPlace ? Color.green : Color.red;
+    }
+
+    private bool CheckCanPlace(Vector3 SnappedPos, Vector3 SnappedInteractionPos)
+    {
+
+        if (!TilesOnGround.Contains(SnappedPos) || OccupiedTiles.Contains(SnappedPos))
+        {
+            return false;
+        }
+        if (!TilesOnGround.Contains(SnappedInteractionPos) || OccupiedTiles.Contains(SnappedInteractionPos))
+        {
+            return false;
+        }
+
+        // loop all the verticies to check if it overlapps with a occupied tile or is out of bounds
+        List<Vector3> vertices = ObjToPlace.Body.GetComponent<MeshFilter>().mesh.vertices.ToList();
+        foreach (Vector3 v in vertices)
+        {
+            Vector3 vertexWorldPos = ObjToPlace.transform.TransformPoint(v);
+            Vector3 snapped = GetSnappedPos(vertexWorldPos);
+
+            if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
+            {
+                return false;
+            }
+            
+        }
+
+        // loop edges
+        List<Vector3> edges = new();
+        edges.AddRange(ObjToPlace.GetEdgeVertex(ObjToPlace));
+        foreach (Vector3 e in edges)
+        {
+            Vector3 snapped = GetSnappedPos(e);
+            if (OccupiedTiles.Contains(snapped) || !TilesOnGround.Contains(snapped))
+            {
+                return false;
+            }
+            
+        }
+
+        return true;
+    }
+
+    private void PlayerInput()
+    {
+        //placement input from the player
         if (Input.GetMouseButtonDown(1))
         {
             PlaceObj();
             return;
         }
+
+        //rotate input
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            ObjToPlace.transform.eulerAngles += new Vector3(0, transform.localEulerAngles.y - 90, 0);
+            ObjToPlace.transform.eulerAngles += new Vector3(0, - 90, 0);
         }
         if (Input.GetKeyDown(KeyCode.E))
         {
-            ObjToPlace.transform.eulerAngles += new Vector3(0, transform.localEulerAngles.y + 90, 0);
+            ObjToPlace.transform.eulerAngles += new Vector3(0, 90, 0);
         }
-
-        objRenderer.material.color = canPlace ? Color.green : Color.red;
     }
 
-    private HashSet<Vector3> GetEdgeVertex(GameObject obj)
-    {
-        HashSet<Vector3> edgePositions = new();
-        Vector3 start = obj.transform.position;
-        for (int i = -1; i <= 1; i++)
-        {
-            for (int j = -1; j <= 1; j++)
-            {
-                //if (i == 0 && j == 0) continue;
-                if (math.abs(i) == math.abs(j)) continue;
-                Vector3 newEdge = new Vector3(start.x + obj.transform.localScale.x / 2 * i, start.y, start.z + obj.transform.localScale.z / 2 * j);
-                edgePositions.Add(newEdge);
-            }
-        }
-
-        return edgePositions;
-    }
+    
 
     private void PlaceObj()
     {
-        if (!canPlace) return;
-        
+        if (!canPlace && ObjToPlace) return;
+        ObjToPlace.isPlaced = true;
         objRenderer.material.color = Color.grey;
         //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
         ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
         ObjToPlace = null;
         UpdateOccupiedTiles();
-        PlayerSim.GetSmartObjects();
+        playerSim.GetSmartObjects();
     }
 
     private void UpdateOccupiedTiles()
@@ -215,28 +212,34 @@ public class ObjectGrid : MonoBehaviour
         foreach (SmartObject obj in objects)
         {
             Vector3 newPos = GetPlacementPos(obj.transform, obj.transform.position);
+
             obj.transform.position = newPos;
             OccupiedTiles.Add(GetSnappedPos(newPos));
 
-            List<Vector3> vertices = obj.GetComponent<MeshFilter>().mesh.vertices.ToList();
+            Vector3 SnappedInteractionPos = GetSnappedPos(obj.InteractionPoint.position);
+            OccupiedTiles.Add(SnappedInteractionPos);
+
+            List<Vector3> vertices = obj.Body.GetComponent<MeshFilter>().mesh.vertices.ToList();
             foreach (Vector3 v in vertices)
             {
-                Vector3 vertexWorldPos = obj.transform.TransformPoint(v);
+                Vector3 vertexWorldPos = obj.Body.transform.TransformPoint(v);
                 Vector3 snapped = GetSnappedPos(vertexWorldPos);
                 OccupiedTiles.Add(snapped);
             }
 
             // loop edges
             List<Vector3> edges = new();
-            edges.AddRange(GetEdgeVertex(obj.gameObject));
+            edges.AddRange(obj.GetEdgeVertex(obj));
             foreach(Vector3 e in edges)
             {
                 Vector3 snapped = GetSnappedPos(e);
-                Debug.Log("original: " + e);
-                Debug.Log("snapped: " + snapped);
+                //Debug.Log("original: " + e);
+                //Debug.Log("snapped: " + snapped);
                 OccupiedTiles.Add(snapped);
             }
             
+            obj.OnPlacement();
+
         }
         RebuildNavMesh();
     }
@@ -347,5 +350,7 @@ public class ObjectGrid : MonoBehaviour
             Gizmos.color = OccupiedTiles.Contains(v) ? Color.red : Color.green;
             Gizmos.DrawWireCube(v, new Vector3(1, 1, 1));
         }
+
+        
     }
 }
