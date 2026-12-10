@@ -5,11 +5,12 @@ using System.Linq;
 using System;
 using System.Collections;
 using System.Reflection;
+using UI;
 
 public class PlayerSim : MonoBehaviour
 {
 
-    private enum State
+    public enum State
     {
         Idle,
         Roam,
@@ -17,7 +18,7 @@ public class PlayerSim : MonoBehaviour
         PerformingAction
     }
 
-    private enum GlobalState
+    public enum GlobalState
     {
         HomeState,
         DungeonState
@@ -31,14 +32,15 @@ public class PlayerSim : MonoBehaviour
     }
 
     private NavMeshAgent agent;
-    private static List<SmartObject> smartObjects = new();
+    private List<SmartObject> smartObjects = new();
     private State currentState;
-    private GlobalState currentGlobalState;
+    public GlobalState currentGlobalState;
     private Vector3 currentDestination;
     private NeedsChoice currentChoice;
     private float timeInState = 0f;
     private float pickIntervallCounter = 0f;
     private float distanceFallof = 1;
+    private MainMenu mainMenuRef;
 
     public float minAcceptableScore = 5f;
     public float needEmergencyThreshold = 15f;
@@ -59,6 +61,7 @@ public class PlayerSim : MonoBehaviour
     {
         currentGlobalState = GlobalState.HomeState;
         agent = GetComponent<NavMeshAgent>();
+        mainMenuRef = FindAnyObjectByType<MainMenu>();
         GetSmartObjects();
         EnterState(State.Roam);
         GetNewRandomPosition();
@@ -77,9 +80,16 @@ public class PlayerSim : MonoBehaviour
                 NeedsDecay();
                 break;
             case GlobalState.DungeonState:
-
+                if (Arrived())
+                {
+                    mainMenuRef.OpenDungeonSelectMenu();
+                    this.gameObject.SetActive(false);
+                    Debug.Log("Dungeon Select");
+                }
                 break;
         }
+
+        if (currentGlobalState == GlobalState.DungeonState) return;
 
         switch (currentState)
         {
@@ -249,7 +259,7 @@ public class PlayerSim : MonoBehaviour
         return false;
     }
 
-    private void MoveTo(Vector3 pos, State state)
+    public void MoveTo(Vector3 pos, State state)
     {
         EnterState(state);
         currentDestination = pos;
@@ -265,10 +275,16 @@ public class PlayerSim : MonoBehaviour
     }
 
 
-    public static void GetSmartObjects()
+    public void GetSmartObjects()
     {
         smartObjects.Clear();
-        smartObjects.AddRange(FindObjectsByType<SmartObject>().ToList());
+        //smartObjects.AddRange(FindObjectsByType<SmartObject>().ToList());
+        List<SmartObject> objects = FindObjectsByType<SmartObject>().ToList();
+        foreach(SmartObject obj in objects)
+        {
+            if (!obj.isPlaced) continue;
+            smartObjects.Add(obj);  
+        }
     }
 
     private void OnDrawGizmos()

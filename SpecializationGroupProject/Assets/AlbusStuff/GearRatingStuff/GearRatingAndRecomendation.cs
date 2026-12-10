@@ -9,17 +9,22 @@ using UI;
 
 public class GearRatingAndRecomendation : MonoBehaviour
 {
+    [SerializeField] GameObject AdventureStore;
+
     private Inventory InvRef;
 
     private int TemporaryNumber;
 
+    private StoreItem storeItem;
+
     private Item ItemRef;
     private Item LowestEquipedItem;
-    
+
+    private List<StoreItem> StoreItemList = new List<StoreItem>();
 
     private List<Item> EquipedItemList = new List<Item>();
     private List<Item> InventoryItemList = new List<Item>();
-    private List<Item> StoreItemList = new List<Item>();
+
     private List<InventorySlot> UnequipedGearSlotList = new List<InventorySlot>();
     private List<InventorySlot> EquipedGearSlotList = new List<InventorySlot>();
 
@@ -33,6 +38,15 @@ public class GearRatingAndRecomendation : MonoBehaviour
     {
         //sets a reference to the inventory
         InvRef = FindAnyObjectByType<Inventory>();
+
+        
+
+        //Adds all StoreItems to StoreItemList
+        foreach(StoreItem storeItem in FindObjectsByType<StoreItem>(FindObjectsInactive.Include))
+        {
+            StoreItemList.Add (storeItem);
+            print(storeItem.ItemToBuy.name);
+        }
     }
 
     void Update()
@@ -106,23 +120,22 @@ public class GearRatingAndRecomendation : MonoBehaviour
         //loops through list of empty equipment slots
         for(int i = 0; i < UnequipedGearSlotList.Count; i++)
         {
-            //Checks if Inventory has an item it can Equip
-            TempItem = PickOutHighestInvGear(UnequipedGearSlotList[i]);
+            //Checks if Inventory has an item it can Equip at that spot
+            TempItem = PickOutHighestInvGear(UnequipedGearSlotList[i].slotTag);
             if (TempItem != null)
             {
-                print("Item: " + TempItem.name + "Score: " + TempItem.ItemScore);
-                break;
+                print("Equip Item: " + TempItem.name + ". With Score: " + TempItem.ItemScore + ". At EmptySpot: " + TempItem.slotTag);
             }
             else if(TempItem == null)
             {
-                RecomendItemFromStore();
-                break;
+                //print("store recomendation");
+                RecomendItemFromStore(UnequipedGearSlotList[i].slotTag,0);
             }
         }
     }
 
     //checks inventory items and gets out highest gear of type
-    public Item PickOutHighestInvGear(InventorySlot SlotWithItemType)
+    public Item PickOutHighestInvGear(SlotTag SlotTag)
     {
         TemporaryNumber = int.MinValue;
         ItemRef = null;
@@ -131,7 +144,7 @@ public class GearRatingAndRecomendation : MonoBehaviour
         for(int i = 0; i < InventoryItemList.Count; i++)
         {
             //checks if it has the same item type (Head, Chest, Legs or Weapon)
-            if (InventoryItemList[i].slotTag == SlotWithItemType.slotTag)
+            if (InventoryItemList[i].slotTag == SlotTag)
             {
                 //checks if that items ItemScore is higher than previous
                 if (InventoryItemList[i].ItemScore > TemporaryNumber)
@@ -146,28 +159,75 @@ public class GearRatingAndRecomendation : MonoBehaviour
         return ItemRef;
     }
 
-    public void RecomendItemFromStore()
+    //if there is no item from inventory to put in spot or replace, check if player can afford one from store to replace/add there
+    public Item RecomendItemFromStore(SlotTag SlotTagToFocus, int ItemsScore)
     {
+        Item TempStoreItem = null;
 
+        for(int i = 0;i < StoreItemList.Count; i++)
+        {
+            if (StoreItemList[i].ItemToBuy.slotTag == SlotTagToFocus)
+            {
+                if (StoreItemList[i].ItemToBuy.ItemScore > ItemsScore)
+                {
+                    if(StoreItemList[i].ItemToBuy.Cost <= Inventory.gold)
+                    {
+                        TempStoreItem = StoreItemList[i].ItemToBuy;
+                    }
+                }
+            }
+        }
+
+        return TempStoreItem;
     }
 
     // check equiped items and gets out the lowest scoring item
-    public void PickOutLowestEquipedGear()
+    public Item PickOutLowestEquipedGear()
     {
         TemporaryNumber = int.MaxValue;
         LowestEquipedItem = null;
 
-        for (int i = 0; EquipedGearSlotList.Count > 0; i++)
+        //looks through equiped items
+        for (int i = 0; i < EquipedGearSlotList.Count; i++)
         {
-
+            //replaces lowestEquipedItem with lowest ranked item, based on ItemScore
+            if(EquipedGearSlotList[i].slottedItem.myItem.ItemScore < TemporaryNumber)
+            {
+                
+                TemporaryNumber = EquipedGearSlotList[i].slottedItem.myItem.ItemScore;
+                LowestEquipedItem = EquipedGearSlotList[i].slottedItem.myItem;
+            }
         }
 
+        return LowestEquipedItem;
     }
 
     //Checks if there are better items to equip than the current equiped items.
     public void CheckInventoryForEquipedSlot()
     {
+        Item TempLowestEquiped;
+        Item TempHighestInvOfType;
 
+        //sets these 2 to Lowest ranked equiped item, and highest ranked
+        TempLowestEquiped = PickOutLowestEquipedGear();
+        TempHighestInvOfType = PickOutHighestInvGear(TempLowestEquiped.slotTag);
+
+        //
+        if (TempHighestInvOfType != null)
+        {
+            if (TempHighestInvOfType.ItemScore > TempLowestEquiped.ItemScore)
+            {
+                print("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType);
+            }
+            else if(TempHighestInvOfType.ItemScore < TempLowestEquiped.ItemScore)
+            {
+                print("No item better than: " + TempLowestEquiped + "with");
+            }
+        }
+        else
+        {
+            print("Nothing to replace: " + TempLowestEquiped + "with");
+        }
     }
 
 

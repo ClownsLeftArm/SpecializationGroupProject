@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TreeEditor;
 using Unity.AI.Navigation;
 using Unity.Mathematics;
 using UnityEngine;
@@ -40,7 +41,7 @@ public class ObjectGrid : MonoBehaviour
     private bool GridIsActive = true;
     private bool isOdd;
     private bool canPlace = false;
-
+    private PlayerSim playerSim;
 
 
     //public int tilesXrow, tilesZrow;
@@ -74,6 +75,7 @@ public class ObjectGrid : MonoBehaviour
     void Start()
     {
         surface = GetComponent<NavMeshSurface>();
+        playerSim = FindAnyObjectByType<PlayerSim>();
         CreateGrid();
         UpdateOccupiedTiles();
         
@@ -121,7 +123,7 @@ public class ObjectGrid : MonoBehaviour
             ObjToPlace.transform.position = SnappedPos;
 
             //to be placed on the floor correctly
-            ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
+            ObjToPlace.transform.position = GetPlacementPos(ObjToPlace);
         }
 
         objRenderer.material.color = canPlace ? Color.green : Color.red;
@@ -155,7 +157,7 @@ public class ObjectGrid : MonoBehaviour
 
         // loop edges
         List<Vector3> edges = new();
-        edges.AddRange(GetEdgeVertex(ObjToPlace.Body));
+        edges.AddRange(ObjToPlace.GetEdgeVertex(ObjToPlace));
         foreach (Vector3 e in edges)
         {
             Vector3 snapped = GetSnappedPos(e);
@@ -181,42 +183,26 @@ public class ObjectGrid : MonoBehaviour
         //rotate input
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            ObjToPlace.transform.eulerAngles += new Vector3(0, transform.localEulerAngles.y - 90, 0);
+            ObjToPlace.transform.eulerAngles += new Vector3(0, - 90, 0);
         }
         if (Input.GetKeyDown(KeyCode.E))
         {
-            ObjToPlace.transform.eulerAngles += new Vector3(0, transform.localEulerAngles.y + 90, 0);
+            ObjToPlace.transform.eulerAngles += new Vector3(0, 90, 0);
         }
     }
 
-    private HashSet<Vector3> GetEdgeVertex(GameObject obj)
-    {
-        HashSet<Vector3> edgePositions = new();
-        Vector3 start = obj.transform.position;
-        for (int i = -1; i <= 1; i++)
-        {
-            for (int j = -1; j <= 1; j++)
-            {
-                //if (i == 0 && j == 0) continue;
-                if (math.abs(i) == math.abs(j)) continue;
-                Vector3 newEdge = new Vector3(start.x + obj.transform.localScale.x / 2 * i, start.y, start.z + obj.transform.localScale.z / 2 * j);
-                edgePositions.Add(newEdge);
-            }
-        }
-
-        return edgePositions;
-    }
+    
 
     private void PlaceObj()
     {
-        if (!canPlace && ObjToPlace) return;
+        if (!canPlace || !ObjToPlace) return;
         ObjToPlace.isPlaced = true;
         objRenderer.material.color = Color.grey;
         //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
-        ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
+        ObjToPlace.transform.position = GetPlacementPos(ObjToPlace);
         ObjToPlace = null;
         UpdateOccupiedTiles();
-        PlayerSim.GetSmartObjects();
+        playerSim.GetSmartObjects();
     }
 
     private void UpdateOccupiedTiles()
@@ -226,7 +212,7 @@ public class ObjectGrid : MonoBehaviour
 
         foreach (SmartObject obj in objects)
         {
-            Vector3 newPos = GetPlacementPos(obj.transform, obj.transform.position);
+            Vector3 newPos = GetPlacementPos(obj);
 
             obj.transform.position = newPos;
             OccupiedTiles.Add(GetSnappedPos(newPos));
@@ -244,7 +230,7 @@ public class ObjectGrid : MonoBehaviour
 
             // loop edges
             List<Vector3> edges = new();
-            edges.AddRange(GetEdgeVertex(obj.Body));
+            edges.AddRange(obj.GetEdgeVertex(obj));
             foreach(Vector3 e in edges)
             {
                 Vector3 snapped = GetSnappedPos(e);
@@ -259,12 +245,12 @@ public class ObjectGrid : MonoBehaviour
         RebuildNavMesh();
     }
 
-    private Vector3 GetPlacementPos(Transform trans, Vector3 pos)
+    private Vector3 GetPlacementPos(SmartObject obj)
     {
-        
-        Vector3 newPos;
-        newPos = GetSnappedPos(pos);
-        newPos = new Vector3(newPos.x, yPosStart * trans.localScale.y, newPos.z);
+        Vector3 CurrentPos = obj.transform.position;
+
+        Vector3 newPos = GetSnappedPos(CurrentPos);
+        newPos = new Vector3(newPos.x, yPosStart * obj.Body.transform.localScale.y, newPos.z);
         return newPos;
     }
 
