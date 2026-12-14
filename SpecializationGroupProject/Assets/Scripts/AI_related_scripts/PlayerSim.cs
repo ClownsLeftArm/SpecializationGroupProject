@@ -32,7 +32,6 @@ public class PlayerSim : MonoBehaviour
     }
 
     private NavMeshAgent agent;
-    private List<SmartObject> smartObjects = new();
     private State currentState;
     public GlobalState currentGlobalState;
     private Vector3 currentDestination;
@@ -42,10 +41,12 @@ public class PlayerSim : MonoBehaviour
     private float distanceFallof = 1;
     private MainMenu mainMenuRef;
 
+    public List<SmartObject> smartObjects = new();
     public float minAcceptableScore = 5f;
     public float needEmergencyThreshold = 15f;
     public float patrolRadius = 20f;
     public float minDistanceUntilReached = 10f;
+    [NonSerialized]
     public Dictionary<NeedType, float> needs = new Dictionary<NeedType, float>();
     public NeedType[] needTypes;
 
@@ -76,7 +77,7 @@ public class PlayerSim : MonoBehaviour
         switch (currentGlobalState)
         {
             case GlobalState.HomeState:
-                
+                this.gameObject.SetActive(true);
                 NeedsDecay();
                 break;
             case GlobalState.DungeonState:

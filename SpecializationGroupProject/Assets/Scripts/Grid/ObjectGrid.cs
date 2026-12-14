@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using TreeEditor;
 using Unity.AI.Navigation;
 using Unity.Mathematics;
@@ -28,11 +29,21 @@ public class ObjectGrid : MonoBehaviour
             //sprite.transform.localScale = new Vector3(Scale.x, Scale.z, 1) * 3;
         }
     }
+
+    public enum GridState
+    {
+        idle,
+        placing,
+        removing
+    }
+
     [SerializeField]
     private SmartObject ObjToPlace;
     private Transform InteractionPoint;
     [SerializeField]
     private Transform tileContainer;
+    [SerializeField]
+    private GameObject RemovalWarningUI;
     private MeshRenderer objRenderer = null;
     private Tile[,] grid;
     private HashSet<Vector3> TilesOnGround = new();
@@ -42,7 +53,7 @@ public class ObjectGrid : MonoBehaviour
     private bool isOdd;
     private bool canPlace = false;
     private PlayerSim playerSim;
-
+    private GridState gridState;
 
     //public int tilesXrow, tilesZrow;
     public const float yPosStart = 0.5f;
@@ -74,6 +85,7 @@ public class ObjectGrid : MonoBehaviour
     }
     void Start()
     {
+        gridState = GridState.removing;
         surface = GetComponent<NavMeshSurface>();
         playerSim = FindAnyObjectByType<PlayerSim>();
         CreateGrid();
@@ -89,9 +101,9 @@ public class ObjectGrid : MonoBehaviour
 
     void Update()
     {
-        if (!GridIsActive) return;
-        
-        UpdateGhostObjPos();
+        //if (!GridIsActive) return;
+        if (gridState == GridState.idle) return;
+
         PlayerInput();
     }
 
@@ -173,25 +185,49 @@ public class ObjectGrid : MonoBehaviour
 
     private void PlayerInput()
     {
+        switch (gridState)
+        {
+            case GridState.placing:
+                UpdateGhostObjPos();
+                PlacingInput();
+                break;
+            case GridState.removing:
+                RemovingInput();
+                break;
+        }
+    }
+
+    private void PlacingInput()
+    {
+        if (!ObjToPlace) return;
+
         //placement input from the player
         if (Input.GetMouseButtonDown(1))
         {
             PlaceObj();
             return;
         }
-
+        
         //rotate input
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            ObjToPlace.transform.eulerAngles += new Vector3(0, - 90, 0);
+            ObjToPlace.transform.eulerAngles += new Vector3(0, -90, 0);
         }
         if (Input.GetKeyDown(KeyCode.E))
         {
             ObjToPlace.transform.eulerAngles += new Vector3(0, 90, 0);
         }
     }
+    private void RemovingInput()
+    {
+        //placement input from the player
+        if (Input.GetMouseButtonDown(1))
+        {
+            RemoveObj();
+            return;
+        }
 
-    
+    }
 
     private void PlaceObj()
     {
@@ -203,6 +239,91 @@ public class ObjectGrid : MonoBehaviour
         ObjToPlace = null;
         UpdateOccupiedTiles();
         playerSim.GetSmartObjects();
+    }
+
+    private void RemoveObj()
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if(Physics.Raycast(ray, out RaycastHit hit))
+        {
+            GameObject hitObj = hit.collider.transform.parent.gameObject;
+
+            if (!hitObj) 
+            {
+                Debug.Log("didn't hit an object");
+            }
+            if (hitObj)
+            {
+                Debug.Log("We hit an object");
+                SmartObject smartObj = hitObj.GetComponentInParent<SmartObject>();
+                if (smartObj)
+                {
+                    Debug.Log("What we hit was a smartobject");
+                    if (!PlayerHaveEnoughSmartObjs(smartObj))
+                    {
+                        Debug.LogError("Can't remove because the sim needs to have a way to gain the needs back");
+                        return;
+                    }
+                    Destroy(hitObj);
+                    playerSim.GetSmartObjects();
+                }
+            }
+        }
+    }
+
+    private bool PlayerHaveEnoughSmartObjs(SmartObject objToRemove)
+    {
+        List<NeedType> offeredNeeds = new();
+        foreach (ActionData action in objToRemove.actions)
+        {
+            foreach (Advertisement ad in action.ads)
+            {
+                offeredNeeds.Add(ad.need);
+            }
+        }
+
+        Dictionary<NeedType, int> numberOfObjPerNeed = new();
+        foreach (NeedType n in playerSim.needTypes)
+        {
+            numberOfObjPerNeed.Add(n, 0);
+        }
+
+        List<SmartObject> smartObjs = playerSim.smartObjects;
+        foreach(SmartObject obj in smartObjs)
+        {
+            foreach(ActionData action in obj.actions)
+            {
+                foreach(Advertisement ad in action.ads)
+                {
+                    //foreach(NeedType n in playerSim.needTypes)
+                    //{
+                    //    if(n == ad.need)
+                    //    {
+                    //        Debug.Log("n == ad.need");
+                    //    }
+                    //    else
+                    //    {
+                    //        Debug.Log("n != ad.need");
+                    //        return false;
+                    //    }
+                    //}
+
+                    numberOfObjPerNeed[ad.need]++;
+
+                }
+            }
+        }
+
+        foreach(NeedType n in offeredNeeds)
+        {
+            if (numberOfObjPerNeed[n] <= 1)
+            {
+
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void UpdateOccupiedTiles()
@@ -307,7 +428,6 @@ public class ObjectGrid : MonoBehaviour
 
     private Vector3 GetTilePos(int x, int z)
     {
-        //Vector3 pos = new Vector3(x, 0, z) * tileSize * Offset;
         Vector3 pos = new Vector3(x, 0, z) * tileSize * Offset;
         return pos;
     }
@@ -324,6 +444,18 @@ public class ObjectGrid : MonoBehaviour
         if(ObjToPlace != null) Destroy(ObjToPlace.gameObject);
         //ObjToPlace = null;
         tileContainer.gameObject.SetActive(GridIsActive);
+    }
+
+    public void SwitchToPlacement()
+    {
+        Debug.Log("switched to placement");
+        gridState = GridState.placing;
+    }
+    public void SwitchToRemoving()
+    {
+        Debug.Log("switched to removal");
+
+        gridState = GridState.removing;
     }
 
     public void SelectObj(GameObject obj)
