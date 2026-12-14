@@ -168,8 +168,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 877283a5558f7c442b162b923366b93a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  damage: 10
+  minPhysicalDamage: 0
+  maxPhysicalDamage: 10
+  minMagicalDamage: 0
+  maxMagicalDamage: 10
   maxHealth: 100
+  magicalResistance: 20
+  physicalResistance: 20
+  dealtPhysicalDamage: 0
+  dealtMagicalDamage: 0
 --- !u!4 &668537642
 Transform:
   m_ObjectHideFlags: 0
@@ -227,6 +234,7 @@ MonoBehaviour:
   state: 0
   dungeonTier: 0
   player: {fileID: 668537640}
+  textCooldown: 1.5
   tier1Enemies:
   - {fileID: 4431282486591353500, guid: c287e6389f1f4a1498edf9640a3e1df7, type: 3}
   - {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
@@ -239,7 +247,7 @@ MonoBehaviour:
   - {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
   - {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
   - {fileID: 4553973162450383097, guid: 3fafe6d64d2706d4e90f1269fe334d8e, type: 3}
-  outputBox: {fileID: 8954864}
+  outputContentBox: {fileID: 8954864}
   textObject: {fileID: 4235878947745284877, guid: 7920df39504d18741ae20249105f0a4a, type: 3}
   dungeonButton: {fileID: 1900829678}
   messageList: []
@@ -739,6 +747,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DungeonsPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 6188823683268669198, guid: 519e12a50655d714d91465b5c40fc149, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6401778143582604422, guid: 519e12a50655d714d91465b5c40fc149, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -827,6 +839,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 901391773}
+    - target: {fileID: 7514928256611955037, guid: 519e12a50655d714d91465b5c40fc149, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1900829678}
     - target: {fileID: 8561044062686019383, guid: 519e12a50655d714d91465b5c40fc149, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -870,11 +886,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1823684802713427036, guid: 2ba4295fc08e4604aaf7dc2f6f328969, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 200
+      value: 110.304
       objectReference: {fileID: 0}
     - target: {fileID: 1823684802713427036, guid: 2ba4295fc08e4604aaf7dc2f6f328969, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 50
+      value: 96.836
       objectReference: {fileID: 0}
     - target: {fileID: 1823684802713427036, guid: 2ba4295fc08e4604aaf7dc2f6f328969, type: 3}
       propertyPath: m_LocalPosition.x
@@ -906,11 +922,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1823684802713427036, guid: 2ba4295fc08e4604aaf7dc2f6f328969, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -904.85
       objectReference: {fileID: 0}
     - target: {fileID: 1823684802713427036, guid: 2ba4295fc08e4604aaf7dc2f6f328969, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 2.3688
       objectReference: {fileID: 0}
     - target: {fileID: 1823684802713427036, guid: 2ba4295fc08e4604aaf7dc2f6f328969, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

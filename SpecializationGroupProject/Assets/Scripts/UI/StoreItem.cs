@@ -6,12 +6,14 @@ using UnityEngine.UI;
 public class StoreItem : MonoBehaviour
 {
     //store stuff
-    [SerializeField] Item ItemToBuy;
+    [SerializeField] public Item ItemToBuy;
     [SerializeField] TextMeshProUGUI ItemName;
     [SerializeField] Image ItemImage;
     [SerializeField] TextMeshProUGUI ItemStatsText;
     [SerializeField] TextMeshProUGUI ItemCostText;
     [SerializeField] TMP_Text goldText;
+
+    public SlotTag ItemSlotTag;
 
     private Inventory inventoryRef;
     //inventory stuff
@@ -19,6 +21,11 @@ public class StoreItem : MonoBehaviour
     [SerializeField] InventoryItem itemPrefab;
 
     private string StatText;
+
+    private void OnEnable()
+    {
+        ItemSlotTag = ItemToBuy.slotTag;
+    }
 
     private void Start()
     {

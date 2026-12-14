@@ -3,45 +3,76 @@ using System;
 
 public class Enemy : MonoBehaviour
 {
-
     [Header("Enemy Stats")]
+    [Space]
     public string enemyName;
     [SerializeField]
-    private float damage;
+    private int minPhysicalDamage;
     [SerializeField]
-    private float strength;
+    private int maxPhysicalDamage;
     [SerializeField]
-    private float defence;
+    private int minMagicalDamage;
+    [SerializeField]
+    private int maxMagicalDamage;
     [SerializeField]
     private float maxHealth;
+    [SerializeField]
+    private int physicalResistance;
+    [SerializeField]
+    private int magicalResistance;
 
     [Header("Enemy Drops")]
+    [Space]
     [SerializeField]
-    int gold;
+    int minGold;
+    [SerializeField]
+    int maxGold;
 
     private float currentHealth;
-    private float armour;
 
-    public float Damage => damage;
+    [HideInInspector]
+    public int dealtPhysicalDamage;
+    [HideInInspector]
+    public int dealtMagicalDamage;
+    public int GetMinPhysicalDamage => minPhysicalDamage;
+    public int GetMaxPhysicalDamage => maxPhysicalDamage;
+    public int GetMinMagicalDamage => minMagicalDamage;
+    public int GetMaxMagicalDamage => maxMagicalDamage;
     public float MaxHealth => maxHealth;
     public float CurrentHealth => currentHealth;
-    public int GetGold => gold;
+    public int GetMinGold => minGold;
+    public int GetMaxGold => maxGold;
 
     public void SetHealth()
     {
         currentHealth = maxHealth;
     }
 
-    void Update()
+    public bool TakeDamage(int physicalDamage, int magicalDamage)
     {
-        
-    }
-
-    public bool TakeDamage(float damage)
-    {
-        currentHealth -= damage;
+        int finalDamage = 0;
+        finalDamage = CalculateMagicalDamage(magicalDamage) + CalculatePhysicalDamage(physicalDamage);
+        currentHealth -= finalDamage;
 
         if (currentHealth <= 0) return true;
         else return false;
+    }
+
+    public int CalculatePhysicalDamage(int physicalDamage)
+    {
+        physicalDamage -= physicalResistance;
+        int finalPhysicalDamage = Mathf.Clamp(physicalDamage, 0, 99999);
+        dealtPhysicalDamage = finalPhysicalDamage;
+
+        return finalPhysicalDamage;
+    }
+
+    public int CalculateMagicalDamage(int magicalDamage)
+    {
+        magicalDamage -= magicalResistance;
+        int finalMagicalDamage = Mathf.Clamp(magicalDamage, 0, 99999);
+        dealtMagicalDamage = finalMagicalDamage;
+
+        return finalMagicalDamage;
     }
 }

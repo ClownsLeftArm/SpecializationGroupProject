@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TreeEditor;
 using Unity.AI.Navigation;
 using Unity.Mathematics;
 using UnityEngine;
@@ -122,7 +123,7 @@ public class ObjectGrid : MonoBehaviour
             ObjToPlace.transform.position = SnappedPos;
 
             //to be placed on the floor correctly
-            ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
+            ObjToPlace.transform.position = GetPlacementPos(ObjToPlace);
         }
 
         objRenderer.material.color = canPlace ? Color.green : Color.red;
@@ -194,11 +195,11 @@ public class ObjectGrid : MonoBehaviour
 
     private void PlaceObj()
     {
-        if (!canPlace && ObjToPlace) return;
+        if (!canPlace || !ObjToPlace) return;
         ObjToPlace.isPlaced = true;
         objRenderer.material.color = Color.grey;
         //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
-        ObjToPlace.transform.position = GetPlacementPos(ObjToPlace.transform, ObjToPlace.transform.position);
+        ObjToPlace.transform.position = GetPlacementPos(ObjToPlace);
         ObjToPlace = null;
         UpdateOccupiedTiles();
         playerSim.GetSmartObjects();
@@ -211,7 +212,7 @@ public class ObjectGrid : MonoBehaviour
 
         foreach (SmartObject obj in objects)
         {
-            Vector3 newPos = GetPlacementPos(obj.transform, obj.transform.position);
+            Vector3 newPos = GetPlacementPos(obj);
 
             obj.transform.position = newPos;
             OccupiedTiles.Add(GetSnappedPos(newPos));
@@ -244,12 +245,12 @@ public class ObjectGrid : MonoBehaviour
         RebuildNavMesh();
     }
 
-    private Vector3 GetPlacementPos(Transform trans, Vector3 pos)
+    private Vector3 GetPlacementPos(SmartObject obj)
     {
-        
-        Vector3 newPos;
-        newPos = GetSnappedPos(pos);
-        newPos = new Vector3(newPos.x, yPosStart * trans.localScale.y, newPos.z);
+        Vector3 CurrentPos = obj.transform.position;
+
+        Vector3 newPos = GetSnappedPos(CurrentPos);
+        newPos = new Vector3(newPos.x, yPosStart * obj.Body.transform.localScale.y, newPos.z);
         return newPos;
     }
 

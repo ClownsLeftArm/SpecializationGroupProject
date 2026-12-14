@@ -1,34 +1,60 @@
 using UnityEngine;
+using System;
 
-namespace Player
+public class Player : MonoBehaviour
 {
-    public class Player : MonoBehaviour
+    [Header("Player Stats")]
+    [Space]
+    public int minPhysicalDamage;
+    public int maxPhysicalDamage;
+    public int minMagicalDamage;
+    public int maxMagicalDamage;
+    public float maxHealth;
+    public int magicalResistance;
+    public int physicalResistance;
+    private float currentHealth;
+
+    [HideInInspector]
+    public int dealtPhysicalDamage;
+    [HideInInspector]
+    public int dealtMagicalDamage;
+    public float CurrentHealth => currentHealth;
+
+    private void Start()
     {
-        [Header("Player Stats")]
-        public float damage;
-        public float maxHealth;
-        private float currentHealth;
+        SetHealth();
+    }
 
-        public float Damage => damage;
-        public float MaxHealth => maxHealth;
-        public float CurrentHealth => currentHealth;
+    public void SetHealth()
+    {
+        currentHealth = maxHealth;
+    }
 
-        private void Start()
-        {
-            SetHealth();
-        }
+    public bool TakeDamage(int physicalDamage, int magicalDamage)
+    {
+        int finalDamage = 0;
+        finalDamage = CalculateMagicalDamage(magicalDamage) + CalculatePhysicalDamage(physicalDamage);
+        currentHealth -= finalDamage;
 
-        public void SetHealth()
-        {
-            currentHealth = maxHealth;
-        }
+        if (currentHealth <= 0) return true;
+        else return false;
+    }
+    
+    public int CalculatePhysicalDamage(int physicalDamage)
+    {
+        physicalDamage -= physicalResistance;
+        int finalPhysicalDamage = Mathf.Clamp(physicalDamage, 0, 99999);
+        dealtPhysicalDamage = finalPhysicalDamage;
 
-        public bool TakeDamage(float damage)
-        {
-            currentHealth -= damage;
+        return finalPhysicalDamage;
+    }
 
-            if (currentHealth <= 0) return true;
-            else return false;
-        }
+    public int CalculateMagicalDamage(int magicalDamage)
+    {
+        magicalDamage -= magicalResistance;
+        int finalMagicalDamage = Mathf.Clamp(magicalDamage, 0, 99999);
+        dealtMagicalDamage = finalMagicalDamage;
+
+        return finalMagicalDamage;
     }
 }
