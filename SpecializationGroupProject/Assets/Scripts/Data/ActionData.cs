@@ -1,5 +1,4 @@
 using System;
-using UnityEditor.Advertisements;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Action", menuName = "PlayerSim/Action")]
