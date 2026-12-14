@@ -40,6 +40,7 @@ public class BattleSystem : MonoBehaviour
     public GameObject outputBox;
     public GameObject textObject;
     public GameObject dungeonButton;
+    [SerializeField] GameObject outputLog;
 
     Player.Player playerUnit;
     Enemy enemyUnit;
@@ -82,6 +83,7 @@ public class BattleSystem : MonoBehaviour
     public void EnterDungeon(DungeonTierDecision chosenTier)
     {
         dungeonTier = chosenTier.dungeonTier;
+        outputLog.SetActive(true);
         StartBattle(dungeonTier);
     }
 
