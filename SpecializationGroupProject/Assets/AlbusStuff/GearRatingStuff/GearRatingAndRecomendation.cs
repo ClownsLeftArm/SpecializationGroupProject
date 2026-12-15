@@ -8,8 +8,10 @@ using UI;
 
 public class GearRatingAndRecomendation : MonoBehaviour
 {
+    
     [SerializeField] GameObject AdventureStore;
 
+    private BattleSystem BatLogRef;
     private Inventory InvRef;
 
     private int TemporaryNumber;
@@ -37,7 +39,7 @@ public class GearRatingAndRecomendation : MonoBehaviour
     {
         //sets a reference to the inventory
         InvRef = FindAnyObjectByType<Inventory>();
-
+        BatLogRef = FindAnyObjectByType<BattleSystem>();
         
 
         //Adds all StoreItems to StoreItemList
@@ -56,7 +58,6 @@ public class GearRatingAndRecomendation : MonoBehaviour
     public void MainGearRecomendFunction()
     {
         //ClearConsole();
-
         SortInventoryInToList();
 
         CheckEquipmentSlots();
@@ -122,11 +123,13 @@ public class GearRatingAndRecomendation : MonoBehaviour
             //Checks if Inventory has an item it can Equip at that spot
             TempItem = PickOutHighestInvGear(UnequipedGearSlotList[i].slotTag);
             if (TempItem != null)
-            {
+            {        
+                BatLogRef.SendMessageToLog("Equip Item: " + TempItem.name + ". With Score: " + TempItem.ItemScore + ". At EmptySpot: " + TempItem.slotTag, Color.yellow);
                 print("Equip Item: " + TempItem.name + ". With Score: " + TempItem.ItemScore + ". At EmptySpot: " + TempItem.slotTag);
             }
             else if(TempItem == null)
             {
+                BatLogRef.SendMessageToLog("Slot: " + UnequipedGearSlotList[i].slotTag + " is empty, buy item: " + RecomendItemFromStore(UnequipedGearSlotList[i].slotTag, 0).name, Color.yellow);
                 //print("store recomendation");
                 print("Slot: " + UnequipedGearSlotList[i].slotTag + " is empty, buy item: " + RecomendItemFromStore(UnequipedGearSlotList[i].slotTag,0).name);
                 
@@ -225,24 +228,30 @@ public class GearRatingAndRecomendation : MonoBehaviour
             if (TempHighestInvOfType.ItemScore > TempLowestEquiped.ItemScore)
             {
                 print("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType);
+                BatLogRef.SendMessageToLog("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType, Color.yellow);
             }
             else if(TempHighestInvOfType.ItemScore < TempLowestEquiped.ItemScore)
             {
-                print("No item better than: " + TempLowestEquiped + "with");
+                print("No item better than: " + TempLowestEquiped);
+                BatLogRef.SendMessageToLog("No item better than: " + TempLowestEquiped, Color.yellow);
                 //check if there is better item in store
                 if (RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
                 {
                     print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
+                    BatLogRef.SendMessageToLog("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it", Color.yellow);
                 }
             }
         }
         else
         {
             print("Nothing to replace: " + TempLowestEquiped + "with");
+            BatLogRef.SendMessageToLog("Nothing to replace: " + TempLowestEquiped + "with", Color.yellow);
             //check if there is better item in store
-            if(RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
+            if (RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
             {
                 print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
+                BatLogRef.SendMessageToLog("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it", Color.yellow);
+                
             }
             
         }
