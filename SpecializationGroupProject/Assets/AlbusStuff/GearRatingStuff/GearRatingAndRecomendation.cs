@@ -3,7 +3,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
 using System.Linq;
-using UnityEditor.SceneManagement;
 using UnityEditor;
 using UI;
 
@@ -56,7 +55,7 @@ public class GearRatingAndRecomendation : MonoBehaviour
 
     public void MainGearRecomendFunction()
     {
-        ClearConsole();
+        //ClearConsole();
 
         SortInventoryInToList();
 
@@ -234,12 +233,12 @@ public class GearRatingAndRecomendation : MonoBehaviour
    
 
     //function to clear the console log
-    public void ClearConsole()
-    {
-        System.Reflection.Assembly assembly = System.Reflection.Assembly.GetAssembly(typeof(UnityEditor.SceneView));
-
-        System.Type type = assembly.GetType("UnityEditor.LogEntries");
-        System.Reflection.MethodInfo method = type.GetMethod("Clear");
-        method.Invoke(new object(), null);
-    }
+    // public void ClearConsole()
+    // {
+    //     System.Reflection.Assembly assembly = System.Reflection.Assembly.GetAssembly(typeof(UnityEditor.SceneView));
+    //
+    //     System.Type type = assembly.GetType("UnityEditor.LogEntries");
+    //     System.Reflection.MethodInfo method = type.GetMethod("Clear");
+    //     method.Invoke(new object(), null);
+    // }
 }

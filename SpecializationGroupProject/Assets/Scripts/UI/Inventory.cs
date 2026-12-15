@@ -60,16 +60,17 @@ private PlayerObject PlayerObjectRef;
 
     public void SetHeldItem(InventoryItem item)
     {
+        if (item == null) return;
         if (heldItem != null)
         {
             if (item.currentSlot.slotTag != SlotTag.None && item.currentSlot.slotTag != heldItem.myItem.slotTag) return;
             item.currentSlot.SetItem(heldItem);
             heldItem = null;
         }
-
+        
         if (item.currentSlot.slotTag != SlotTag.None)
         {
-            SetEquippedItem(item.currentSlot.slotTag, null);
+        SetEquippedItem(item.currentSlot.slotTag, null);
         }
         
         heldItem = item;
