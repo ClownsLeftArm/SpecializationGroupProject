@@ -7,8 +7,6 @@ namespace UI
     {
         public InventoryItem slottedItem;
         public SlotTag slotTag;
-    
-        private bool IsOccupied { get => slottedItem != null; }
 
         public void OnPointerClick(PointerEventData eventData)
         {
@@ -31,6 +29,10 @@ namespace UI
         {
             //Empty old slot
             InventoryItem oldItem = slottedItem;
+            if (slotTag != SlotTag.None)
+            {
+                Inventory.Singleton.UpdateStats(item, oldItem);
+            }
             slottedItem = item;
             if (slottedItem != null)
             {
@@ -38,11 +40,7 @@ namespace UI
                 slottedItem.transform.SetParent(transform);
                 slottedItem.transform.localPosition = Vector3.zero;
             }
-
-            if (slotTag != SlotTag.None)
-            {
-                Inventory.Singleton.SetEquippedItem(slotTag, slottedItem);
-            }
+            
             return oldItem;
         }
     
@@ -56,18 +54,17 @@ namespace UI
                 return;
             }
             Inventory.heldItem = SetItem(newItem);
-            SetItem(newItem);
             fromSlot.SetItem(Inventory.heldItem);
-            
-            // oldItem = Inventory.heldItem;
-            // Inventory.heldItem = slottedItem;
-            // slottedItem = oldItem;
-            // slottedItem.transform.SetParent(transform);
-            // slottedItem.transform.localPosition = Vector3.zero;
-            // Inventory.heldItem.currentSlot = fromSlot;
-            // slottedItem.currentSlot = null;
-            // oldItem = null;
         }
-
+        
+        public void LowerStats(Player PlayerObjectRef)
+        {
+            if (slottedItem == null) return;
+            {
+                PlayerObjectRef.physicalResistance -= slottedItem.myItem.Defence;
+                PlayerObjectRef.maxPhysicalDamage -= slottedItem.myItem.Physical;
+                PlayerObjectRef.maxMagicalDamage-= slottedItem.myItem.Magic;
+            }
+        }
     }
 }

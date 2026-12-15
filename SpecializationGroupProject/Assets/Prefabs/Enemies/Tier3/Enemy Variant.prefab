@@ -13,8 +13,52 @@ PrefabInstance:
       value: Enemy Variant
       objectReference: {fileID: 0}
     - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: maxGold
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: minGold
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
       propertyPath: enemyName
       value: Imp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: maxHealth
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: maxMagicalDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: minMagicalDamage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: magicalResistance
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: maxPhysicalDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: minPhysicalDamage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: dealtMagicalDamage
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: physicalResistance
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7152423495257985450, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
+      propertyPath: dealtPhysicalDamage
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8879509834943259574, guid: e0cb6a193cdf8574b82cd62ad1ce796c, type: 3}
       propertyPath: m_LocalPosition.x

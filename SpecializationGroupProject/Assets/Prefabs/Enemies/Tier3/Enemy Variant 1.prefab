@@ -9,8 +9,44 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: maxGold
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: minGold
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
       propertyPath: enemyName
       value: Demon
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: maxHealth
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: maxMagicalDamage
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: minMagicalDamage
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: magicalResistance
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: maxPhysicalDamage
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: minPhysicalDamage
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 484921766470898756, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
+      propertyPath: physicalResistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 2216353376235005528, guid: a70b33ea746419f4d9a87732478f5cc9, type: 3}
       propertyPath: m_LocalPosition.x
