@@ -1,9 +1,9 @@
+
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
-using System;
+using UnityEngine;
 
 public enum BattleState
 {
@@ -29,6 +29,11 @@ public class BattleSystem : MonoBehaviour
 
     public GameObject player;
     [SerializeField]
+    float textCooldown;
+
+    [Header("Different tiered enemies")]
+    [Space]
+    [SerializeField]
     List<Enemy> tier1Enemies = new List<Enemy>();
     [SerializeField]
     List<Enemy> tier2Enemies = new List<Enemy>();
@@ -37,15 +42,17 @@ public class BattleSystem : MonoBehaviour
 
     List<Enemy> defeatedEnemies = new List<Enemy>();
 
-    public GameObject outputBox;
+    [Header("UI References")]
+    [Space]
+    public GameObject outputContentBox;
     public GameObject textObject;
     public GameObject dungeonButton;
-    [SerializeField] GameObject outputLog;
-
-    Player.Player playerUnit;
+    [SerializeField] private GameObject outputLog;
+    Player playerUnit;
     Enemy enemyUnit;
     int lootedGold;
 
+    [Space]
     [SerializeField]
     List<Message> messageList = new List<Message>();
 
@@ -56,9 +63,7 @@ public class BattleSystem : MonoBehaviour
 
     private void StartBattle(DungeonTier tier)
     {
-        SendMessageToLog("You have entered the dungeon!", Color.lightBlue);
-
-        playerUnit = player.GetComponent<Player.Player>();
+        playerUnit = player.GetComponent<Player>();
 
         switch (dungeonTier)
         {
@@ -83,7 +88,8 @@ public class BattleSystem : MonoBehaviour
     public void EnterDungeon(DungeonTierDecision chosenTier)
     {
         dungeonTier = chosenTier.dungeonTier;
-        outputLog.SetActive(true);
+        SendMessageToLog("You have entered the " + dungeonTier + " dungeon!", Color.darkRed);
+        outputLog.gameObject.SetActive(true);
         StartBattle(dungeonTier);
     }
 
@@ -94,45 +100,24 @@ public class BattleSystem : MonoBehaviour
 
     private IEnumerator PlayerAttack()
     {
+        yield return new WaitForSeconds(textCooldown);
+
         SendMessageToLog("The Player attacks " + enemyUnit.enemyName + "!", Color.lightBlue);
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(textCooldown);
 
-        bool isDead = enemyUnit.TakeDamage(playerUnit.Damage);
-        SendMessageToLog("The Player did " + playerUnit.Damage + " DMG!", Color.green);
+        int physicalDamage = UnityEngine.Random.Range(playerUnit.minPhysicalDamage, playerUnit.maxPhysicalDamage);
+        int magicalDamage = UnityEngine.Random.Range(playerUnit.minPhysicalDamage, playerUnit.maxPhysicalDamage);
+        bool isDead = enemyUnit.TakeDamage(physicalDamage, magicalDamage);
+        SendMessageToLog("The Player did " + enemyUnit.dealtPhysicalDamage + " physical damage and " + enemyUnit.dealtMagicalDamage + " magical damage!", Color.green);
         Debug.Log(enemyUnit.enemyName + ": " + enemyUnit.CurrentHealth + "/" + enemyUnit.MaxHealth);
 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(textCooldown);
 
         if (isDead)
         {
             SendMessageToLog("The Player has defeated " + enemyUnit.enemyName, Color.orange);
-
-            switch (dungeonTier)
-            {
-                case DungeonTier.Tier1:
-
-                    lootedGold += tier1Enemies[0].GetGold;
-                    Debug.Log(lootedGold);
-                    defeatedEnemies.Add(tier1Enemies[0]);
-                    tier1Enemies.RemoveAt(0);
-
-                    break;
-                case DungeonTier.Tier2:
-
-                    lootedGold += tier2Enemies[0].GetGold;
-                    defeatedEnemies.Add(tier2Enemies[0]);
-                    tier2Enemies.RemoveAt(0);
-
-                    break;
-                case DungeonTier.Tier3:
-
-                    lootedGold += tier3Enemies[0].GetGold;
-                    defeatedEnemies.Add(tier3Enemies[0]);
-                    tier3Enemies.RemoveAt(0);
-
-                    break;
-            }
+            EnemyDied();
 
             if (tier1Enemies.Count <= 0 || tier2Enemies.Count <= 0 || tier3Enemies.Count <= 0)
             {
@@ -160,13 +145,13 @@ public class BattleSystem : MonoBehaviour
     {
         SendMessageToLog(enemyUnit.enemyName + " attacks the player!", Color.lightBlue);
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(textCooldown);
 
-        bool isDead = playerUnit.TakeDamage(enemyUnit.Damage);
-        SendMessageToLog(enemyUnit.enemyName + " did " + enemyUnit.Damage + " DMG!", Color.red);
+        int enemyPhysicalDamage = UnityEngine.Random.Range(enemyUnit.GetMinPhysicalDamage, enemyUnit.GetMaxPhysicalDamage);
+        int enemyMagicalDamage = UnityEngine.Random.Range(enemyUnit.GetMinMagicalDamage, enemyUnit.GetMaxMagicalDamage);
+        bool isDead = playerUnit.TakeDamage(enemyPhysicalDamage, enemyMagicalDamage);
+        SendMessageToLog(enemyUnit.enemyName + " did " + playerUnit.dealtPhysicalDamage + " physical damage and " + playerUnit.dealtMagicalDamage + " magical damage!", Color.red);
         Debug.Log("Player: " + playerUnit.CurrentHealth + "/" + playerUnit.maxHealth);
-        
-        yield return new WaitForSeconds(2f);
 
         if (isDead)
         {
@@ -188,7 +173,7 @@ public class BattleSystem : MonoBehaviour
         }
         else if (state == BattleState.Lost)
         {
-            SendMessageToLog("You lost the battle ;(", Color.darkRed);
+            SendMessageToLog("You lost the battle!", Color.red);
         }
 
         SendMessageToLog("You collected " + lootedGold + " gold coins!", Color.yellow);
@@ -218,12 +203,39 @@ public class BattleSystem : MonoBehaviour
         defeatedEnemies.Clear();
     }
 
+    private void EnemyDied()
+    {
+        switch (dungeonTier)
+        {
+            case DungeonTier.Tier1:
+                int tier1Gold = UnityEngine.Random.Range(tier1Enemies[0].GetMinGold, tier1Enemies[0].GetMaxGold);
+                lootedGold += tier1Gold;
+                defeatedEnemies.Add(tier1Enemies[0]);
+                tier1Enemies.RemoveAt(0);
+                break;
+
+            case DungeonTier.Tier2:
+                int tier2Gold = UnityEngine.Random.Range(tier2Enemies[0].GetMinGold, tier2Enemies[0].GetMaxGold);
+                lootedGold += tier2Gold;
+                defeatedEnemies.Add(tier2Enemies[0]);
+                tier2Enemies.RemoveAt(0);
+                break;
+
+            case DungeonTier.Tier3:
+                int tier3Gold = UnityEngine.Random.Range(tier3Enemies[0].GetMinGold, tier3Enemies[0].GetMaxGold);
+                lootedGold += tier3Gold;
+                defeatedEnemies.Add(tier3Enemies[0]);
+                tier3Enemies.RemoveAt(0);
+                break;
+        }
+    }
+
     public void SendMessageToLog(string textToSend, Color color)
     {
         Message newMessage = new Message();
 
         newMessage.text = textToSend;
-        GameObject newText = Instantiate(textObject, outputBox.transform);
+        GameObject newText = Instantiate(textObject, outputContentBox.transform);
 
         newMessage.textMessageObject = newText.GetComponent<TMP_Text>();
         newMessage.textMessageObject.text = newMessage.text;
