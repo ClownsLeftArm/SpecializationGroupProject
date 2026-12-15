@@ -128,7 +128,8 @@ public class GearRatingAndRecomendation : MonoBehaviour
             else if(TempItem == null)
             {
                 //print("store recomendation");
-                RecomendItemFromStore(UnequipedGearSlotList[i].slotTag,0);
+                print("Slot: " + UnequipedGearSlotList[i].slotTag + " is empty, buy item: " + RecomendItemFromStore(UnequipedGearSlotList[i].slotTag,0).name);
+                
             }
         }
     }
@@ -171,7 +172,14 @@ public class GearRatingAndRecomendation : MonoBehaviour
                 {
                     if(StoreItemList[i].ItemToBuy.Cost <= Inventory.gold)
                     {
-                        TempStoreItem = StoreItemList[i].ItemToBuy;
+                        if (TempStoreItem == null)
+                        {
+                            TempStoreItem = StoreItemList[i].ItemToBuy;
+                        }
+                        else if(TempStoreItem.ItemScore < StoreItemList[i].ItemToBuy.ItemScore)
+                        {
+                            TempStoreItem = StoreItemList[i].ItemToBuy;
+                        }
                     }
                 }
             }
@@ -221,14 +229,24 @@ public class GearRatingAndRecomendation : MonoBehaviour
             else if(TempHighestInvOfType.ItemScore < TempLowestEquiped.ItemScore)
             {
                 print("No item better than: " + TempLowestEquiped + "with");
+                //check if there is better item in store
+                if (RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
+                {
+                    print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
+                }
             }
         }
         else
         {
             print("Nothing to replace: " + TempLowestEquiped + "with");
+            //check if there is better item in store
+            if(RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
+            {
+                print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
+            }
+            
         }
     }
-
 
    
 
