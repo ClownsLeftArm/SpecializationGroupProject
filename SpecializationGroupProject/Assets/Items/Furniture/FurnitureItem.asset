@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: FurnitureItem
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureItem
   itemSprite: {fileID: 0}
-  slotTag: 0
+  slotTag: 7
   ItemScore: 0
   Physical: 0
   Magic: 0
   Defence: 0
   Cost: 0
   prefab: {fileID: 0}
-  itemSprite: {fileID: 0}
-  slotTag: 0
+  furnitureSprite: {fileID: 0}
+  furnitureSlotTag: 0
   actionData: {fileID: 11400000, guid: 10b27cc5168fa1d4185b385c78b0a66e, type: 2}
-  Cost: 0
+  furnitureCost: 0

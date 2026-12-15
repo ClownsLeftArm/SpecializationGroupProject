@@ -1,6 +1,7 @@
 using TMPro;
 using UI;
 using UnityEngine;
+using UnityEngine.Analytics;
 using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
@@ -13,7 +14,7 @@ public static int gold = 500;
 [SerializeField] private TextMeshProUGUI MagicalStatText;
 [SerializeField] private TextMeshProUGUI DefenceStatText;
 
-private PlayerObject PlayerObjectRef;
+private Player PlayerObjectRef;
 
 [SerializeField] public InventorySlot[] inventorySlots;
 [SerializeField] public InventorySlot[] equipmentSlots;
@@ -31,8 +32,8 @@ private PlayerObject PlayerObjectRef;
     {
         Singleton = this;
         //giveItemButton.onClick.AddListener(delegate { SpawnInventoryItem(); } );
-        PlayerObjectRef = FindAnyObjectByType<PlayerObject>();
-        UpdateStats();
+        PlayerObjectRef = FindAnyObjectByType<Player>();
+        UpdateStats(null, null);
     }
 
     public void SpawnInventoryItem()
@@ -54,7 +55,6 @@ private PlayerObject PlayerObjectRef;
     void Update()
     {
         if (heldItem == null) return;
-        
         heldItem.transform.position = Input.mousePosition;
     }
 
@@ -67,57 +67,43 @@ private PlayerObject PlayerObjectRef;
             item.currentSlot.SetItem(heldItem);
             heldItem = null;
         }
-        
-        if (item.currentSlot.slotTag != SlotTag.None)
-        {
-        SetEquippedItem(item.currentSlot.slotTag, null);
-        }
-        
         heldItem = item;
         heldItem.canvasGroup.blocksRaycasts = false;
         item.transform.SetParent(draggablesTransform);
     }
 
-    public void SetEquippedItem(SlotTag slotTag, InventoryItem item = null)
-    {
-        switch (slotTag)
-        {
-            case SlotTag.Head:
-                if (item == null) return;
-                UpdateStats(item);
-                break;
-            case SlotTag.Chest:
-                if (item == null) return;
-                UpdateStats(item);
-                break;
-            case SlotTag.Legs:
-                if (item == null) return;
-                UpdateStats(item);
-                break;
-            case SlotTag.Weapon:
-                if (item == null) return;
-                UpdateStats(item);
-                break;
-        }
-    }
-
-    public void UpdateStats(InventoryItem item = null)
+    public void UpdateStats(InventoryItem newItem, InventoryItem Olditem = null)
     {
         //Foreach Stat in PlayerObject, add on modifier and then rewrite numbers
-        AddStats(item);
-        
-        PhysicalStatText.SetText("Physical: " + PlayerObjectRef.PhysicalDmg);
-        MagicalStatText.SetText("Magical: " + PlayerObjectRef.MagicalDmg);
-        DefenceStatText.SetText("Defence: " + PlayerObjectRef.Defence);
+        if (Olditem != null)
+        {
+            Debug.Log(Olditem);
+        LowerStats(Olditem);
+        }
+        if (newItem != null)
+        {
+            Debug.Log(newItem);
+            AddStats(newItem);
+        }
+        PhysicalStatText.SetText("Physical: " + PlayerObjectRef.maxPhysicalDamage);
+        MagicalStatText.SetText("Magical: " + PlayerObjectRef.maxMagicalDamage);
+        DefenceStatText.SetText("Defence: " + PlayerObjectRef.physicalResistance);
     }
 
-    public void AddStats(InventoryItem item = null)
+    public void AddStats(InventoryItem item)
     {
-        if (item != null)
-        {
-            PlayerObjectRef.Defence += item.myItem.Defence;
-            PlayerObjectRef.PhysicalDmg += item.myItem.Physical;
-            PlayerObjectRef.MagicalDmg += item.myItem.Magic;
-        }
+            PlayerObjectRef.physicalResistance += item.myItem.Defence;
+            PlayerObjectRef.maxPhysicalDamage += item.myItem.Physical;
+            PlayerObjectRef.maxMagicalDamage += item.myItem.Magic;
+            Debug.Log("Increased physical stat by: " + item.myItem.Physical);
+    }
+
+    public void LowerStats(InventoryItem item)
+    {
+        //Debug.Log(equipmentSlots[i].slottedItem.name);
+        Debug.Log("Lowered Physical stat by: " + item.myItem.Physical);
+        PlayerObjectRef.physicalResistance -= item.myItem.Defence;
+        PlayerObjectRef.maxMagicalDamage -= item.myItem.Magic;
+        PlayerObjectRef.maxPhysicalDamage -= item.myItem.Physical;
     }
 }
