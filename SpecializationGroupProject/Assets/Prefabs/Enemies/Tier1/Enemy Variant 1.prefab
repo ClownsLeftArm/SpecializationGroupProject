@@ -13,8 +13,52 @@ PrefabInstance:
       value: Enemy Variant 1
       objectReference: {fileID: 0}
     - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: maxGold
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: minGold
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
       propertyPath: enemyName
       value: Blue Slime
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: maxHealth
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: maxMagicalDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: minMagicalDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: magicalResistance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: maxPhysicalDamage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: minPhysicalDamage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: dealtMagicalDamage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: physicalResistance
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7716217264915463223, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
+      propertyPath: dealtPhysicalDamage
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8317403972602580523, guid: 33d1a1ac4ac368441afdff2b228032c2, type: 3}
       propertyPath: m_LocalPosition.x

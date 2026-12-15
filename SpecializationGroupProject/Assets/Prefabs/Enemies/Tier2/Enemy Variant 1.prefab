@@ -49,8 +49,32 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
+      propertyPath: maxGold
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
+      propertyPath: minGold
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
       propertyPath: enemyName
       value: Zombie
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
+      propertyPath: maxHealth
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
+      propertyPath: magicalResistance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
+      propertyPath: maxPhysicalDamage
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 4305462896262366156, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
+      propertyPath: physicalResistance
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5654003486474072729, guid: 0b19ea1bb2fcbfe478f76e64f1b26383, type: 3}
       propertyPath: m_Name

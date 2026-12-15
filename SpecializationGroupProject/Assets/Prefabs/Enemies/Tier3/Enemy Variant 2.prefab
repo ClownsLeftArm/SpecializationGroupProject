@@ -13,8 +13,44 @@ PrefabInstance:
       value: Enemy Variant 2
       objectReference: {fileID: 0}
     - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: maxGold
+      value: 99999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: minGold
+      value: 99999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
       propertyPath: enemyName
       value: Dragon
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: maxMagicalDamage
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: minMagicalDamage
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: magicalResistance
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: maxPhysicalDamage
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: minPhysicalDamage
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723210365540059694, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
+      propertyPath: physicalResistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8310973684575811634, guid: 90a08c71429e70d4f92d936305aa5855, type: 3}
       propertyPath: m_LocalPosition.x

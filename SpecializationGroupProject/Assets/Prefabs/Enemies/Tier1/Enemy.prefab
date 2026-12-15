@@ -46,13 +46,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   enemyName: Green Slime
   minPhysicalDamage: 0
-  maxPhysicalDamage: 5
+  maxPhysicalDamage: 10
   minMagicalDamage: 0
   maxMagicalDamage: 5
   maxHealth: 20
-  physicalResistance: 5
-  magicalResistance: 5
+  physicalResistance: 0
+  magicalResistance: 0
   minGold: 5
-  maxGold: 20
-  dealtPhysicalDamage: 0
+  maxGold: 25
+  dealtPhysicalDamage: 9
   dealtMagicalDamage: 0
