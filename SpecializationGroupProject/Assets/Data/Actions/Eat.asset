@@ -18,4 +18,4 @@ MonoBehaviour:
   - need: {fileID: 11400000, guid: 7ceb6afe907c3b94c88e06a90baf3b1b, type: 2}
     gain: 50
   - need: {fileID: 11400000, guid: 4bbae878181c2584a8a5f59cc29a4736, type: 2}
-    gain: 10
+    gain: 20

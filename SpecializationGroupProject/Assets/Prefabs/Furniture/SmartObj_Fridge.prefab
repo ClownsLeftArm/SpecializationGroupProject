@@ -249,7 +249,7 @@ Transform:
   m_GameObject: {fileID: 6228625635739360210}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.3800011, y: 1, z: -12.8200035}
+  m_LocalPosition: {x: -2, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -274,6 +274,7 @@ MonoBehaviour:
   InteractionPoint: {fileID: 454039943780229759}
   Body: {fileID: 1019985692292551112}
   Arrow: {fileID: 2358586332349745624}
+  isPlaced: 0
 --- !u!1 &8869129855335557584
 GameObject:
   m_ObjectHideFlags: 0

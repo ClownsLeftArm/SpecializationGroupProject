@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87cb213884a478f4d831f35619b337cd, type: 3}
   m_Name: Drink
   m_EditorClassIdentifier: Assembly-CSharp::ActionData
-  displayName: Thirst
+  displayName: Drink
   actionLength: 5
   ads:
   - need: {fileID: 11400000, guid: cb3b721c14d1a58419d543bcdb647107, type: 2}

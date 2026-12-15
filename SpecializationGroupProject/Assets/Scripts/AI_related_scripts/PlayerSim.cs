@@ -1,11 +1,12 @@
-using UnityEngine;
-using UnityEngine.AI;
-using System.Collections.Generic;
-using System.Linq;
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
+using TMPro;
 using UI;
+using UnityEngine;
+using UnityEngine.AI;
 
 public class PlayerSim : MonoBehaviour
 {
@@ -40,12 +41,19 @@ public class PlayerSim : MonoBehaviour
     private float pickIntervallCounter = 0f;
     private float distanceFallof = 1;
     private MainMenu mainMenuRef;
+    [SerializeField]
+    private GameObject LogContentBox;
+    [SerializeField]
+    private GameObject textObject;
+    private Stack<Message> MessageStack = new();
+
 
     public List<SmartObject> smartObjects = new();
     public float minAcceptableScore = 5f;
     public float needEmergencyThreshold = 15f;
     public float patrolRadius = 20f;
     public float minDistanceUntilReached = 10f;
+    public float fontSize = 12f;
     [NonSerialized]
     public Dictionary<NeedType, float> needs = new Dictionary<NeedType, float>();
     public NeedType[] needTypes;
@@ -160,12 +168,35 @@ public class PlayerSim : MonoBehaviour
         if (next == null)
         {
             EnterState(State.Roam);
-            return;
+            Debug.LogError("null --> needs Satisfied");
+        }
+        else
+        {
+            currentChoice = next.Value;
+            // move to the selected obj to gain some needs back  
+            MoveTo(currentChoice.obj.InteractionPoint.position, State.MovingToAction);
+            
         }
 
-        currentChoice = next.Value;
-        // move to the selected obj to gain some needs back  
-        MoveTo(currentChoice.obj.InteractionPoint.position, State.MovingToAction);
+        string msg = $"Sim Chose to roam -> All needs are satisfied";
+        if (currentChoice.action)
+        {
+            switch (currentChoice.action.displayName)
+            {
+                case "Eat":
+                    msg = $"Sim Chose to Eat -> Because hungry";
+                    break;
+                case "Drink":
+                    msg = $"Sim Chose to Drink -> Because thirsty";
+                    break;
+                case "Sleep":
+                    msg = $"Sim Chose to Sleep -> Because Low enery";
+                    break;
+               
+            }
+        }
+        Color color = Color.white;
+        SendMessageToLog(msg, color);
 
     }
 
@@ -287,26 +318,40 @@ public class PlayerSim : MonoBehaviour
             smartObjects.Add(obj);  
         }
     }
+    public void SendMessageToLog(string textToSend, Color color)
+    {
+        Message newMessage = new Message();
 
+        newMessage.text = textToSend;
+        GameObject newText = Instantiate(textObject, LogContentBox.transform);
+
+        newMessage.textMessageObject = newText.GetComponent<TMP_Text>();
+        newMessage.textMessageObject.text = newMessage.text;
+        newMessage.textMessageObject.color = color;
+        newMessage.textMessageObject.fontSize = fontSize; 
+
+        MessageStack.Push(newMessage);
+        //messageList.Add(newMessage);
+    }
     private void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(/*transform.position*/new Vector3(0,0,0), patrolRadius);
+        Gizmos.DrawWireSphere(new Vector3(0,0,0), patrolRadius);
         Gizmos.DrawSphere(currentDestination, 1f);
         
     }
 
-    // private void OnGUI()
-    // {
-    //     int offsetIndex = 0;
-    //
-    //     GUI.Label(new Rect(10, 10, 1000, 100), $"State: {currentState}");
-    //
-    //     int startPos = 100;
-    //     foreach (NeedType n in needTypes)
-    //     {
-    //         offsetIndex++;
-    //         GUI.Label(new Rect(10, startPos + 20 * offsetIndex, 1000, 100), $"{n.name}: {needs[n]}");
-    //     }
-    // }
+    //private void OnGUI()
+    //{
+    //    int offsetIndex = 0;
+
+    //    GUI.Label(new Rect(10, 10, 1000, 100), $"State: {currentState}");
+
+    //    int startPos = 100;
+    //    foreach (NeedType n in needTypes)
+    //    {
+    //        offsetIndex++;
+    //        GUI.Label(new Rect(10, startPos + 20 * offsetIndex, 1000, 100), $"{n.name}: {needs[n]}");
+    //    }
+    //}
 
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using TMPro;
 using TreeEditor;
 using Unity.AI.Navigation;
 using Unity.Mathematics;
@@ -22,11 +23,9 @@ public class ObjectGrid : MonoBehaviour
             Scale = c;
 
             GameObject tileSprite = Resources.Load<GameObject>("VisualTile");
-            //sprite = Instantiate(tileSprite, pos + Vector3.up * .1f, tileSprite.transform.rotation);
             sprite = Instantiate(tileSprite, pos + Vector3.up * .1f, tileSprite.transform.rotation, d);
             sprite.transform.localScale = new Vector3(Scale.x, Scale.z, 1)  * 3.3333333f;
 
-            //sprite.transform.localScale = new Vector3(Scale.x, Scale.z, 1) * 3;
         }
     }
 
@@ -44,6 +43,7 @@ public class ObjectGrid : MonoBehaviour
     private Transform tileContainer;
     [SerializeField]
     private GameObject RemovalWarningUI;
+    
     private MeshRenderer objRenderer = null;
     private Tile[,] grid;
     private HashSet<Vector3> TilesOnGround = new();
@@ -54,6 +54,8 @@ public class ObjectGrid : MonoBehaviour
     private bool canPlace = false;
     private PlayerSim playerSim;
     private GridState gridState;
+
+
 
     //public int tilesXrow, tilesZrow;
     public const float yPosStart = 0.5f;
@@ -246,28 +248,37 @@ public class ObjectGrid : MonoBehaviour
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         if(Physics.Raycast(ray, out RaycastHit hit))
         {
-            GameObject hitObj = hit.collider.transform.parent.gameObject;
+            GameObject hitObj;
+            SmartObject smartObj = hit.collider.gameObject.GetComponentInParent<SmartObject>();
+
+            if (!smartObj)
+            {
+                return;
+            }
+            
+            hitObj = smartObj.gameObject;
 
             if (!hitObj) 
             {
                 Debug.Log("didn't hit an object");
+                return;
             }
-            if (hitObj)
+            
+            Debug.Log("We hit an object");
+            
+            if (smartObj)
             {
-                Debug.Log("We hit an object");
-                SmartObject smartObj = hitObj.GetComponentInParent<SmartObject>();
-                if (smartObj)
+                Debug.Log("What we hit was a smartobject");
+                if (!PlayerHaveEnoughSmartObjs(smartObj))
                 {
-                    Debug.Log("What we hit was a smartobject");
-                    if (!PlayerHaveEnoughSmartObjs(smartObj))
-                    {
-                        Debug.LogError("Can't remove because the sim needs to have a way to gain the needs back");
-                        return;
-                    }
-                    Destroy(hitObj);
-                    playerSim.GetSmartObjects();
+                    Debug.LogError("Can't remove because the sim needs to have a way to gain the needs back");
+                    return;
                 }
+                DestroyImmediate(hitObj);
+                playerSim.GetSmartObjects();
+                UpdateOccupiedTiles();
             }
+            
         }
     }
 
@@ -288,37 +299,24 @@ public class ObjectGrid : MonoBehaviour
             numberOfObjPerNeed.Add(n, 0);
         }
 
+
         List<SmartObject> smartObjs = playerSim.smartObjects;
         foreach(SmartObject obj in smartObjs)
         {
+            if (!obj.isPlaced) continue;
             foreach(ActionData action in obj.actions)
             {
                 foreach(Advertisement ad in action.ads)
                 {
-                    //foreach(NeedType n in playerSim.needTypes)
-                    //{
-                    //    if(n == ad.need)
-                    //    {
-                    //        Debug.Log("n == ad.need");
-                    //    }
-                    //    else
-                    //    {
-                    //        Debug.Log("n != ad.need");
-                    //        return false;
-                    //    }
-                    //}
-
                     numberOfObjPerNeed[ad.need]++;
-
                 }
             }
         }
 
-        foreach(NeedType n in offeredNeeds)
+        foreach (NeedType n in offeredNeeds)
         {
             if (numberOfObjPerNeed[n] <= 1)
             {
-
                 return false;
             }
         }
@@ -464,6 +462,7 @@ public class ObjectGrid : MonoBehaviour
         ObjToPlace = newObj.GetComponent<SmartObject>();
     }
 
+    
     private void OnDrawGizmos()
     {
         //if (grid == null) return;
@@ -478,7 +477,7 @@ public class ObjectGrid : MonoBehaviour
         //    }
         //}
 
-        foreach(Vector3 v in TilesOnGround)
+        foreach (Vector3 v in TilesOnGround)
         {
             Gizmos.color = OccupiedTiles.Contains(v) ? Color.red : Color.green;
             Gizmos.DrawWireCube(v, new Vector3(1, 1, 1));
