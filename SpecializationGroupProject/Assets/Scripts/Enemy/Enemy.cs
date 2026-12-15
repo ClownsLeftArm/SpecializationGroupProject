@@ -34,6 +34,9 @@ public class Enemy : MonoBehaviour
     public int dealtPhysicalDamage;
     [HideInInspector]
     public int dealtMagicalDamage;
+
+    #region Properties
+
     public int GetMinPhysicalDamage => minPhysicalDamage;
     public int GetMaxPhysicalDamage => maxPhysicalDamage;
     public int GetMinMagicalDamage => minMagicalDamage;
@@ -42,6 +45,8 @@ public class Enemy : MonoBehaviour
     public float CurrentHealth => currentHealth;
     public int GetMinGold => minGold;
     public int GetMaxGold => maxGold;
+
+    #endregion
 
     public void SetHealth()
     {
