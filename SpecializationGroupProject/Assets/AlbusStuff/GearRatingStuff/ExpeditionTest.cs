@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Random = UnityEngine.Random;
 using System.Linq;
+using UnityEditor.SceneManagement;
 using UnityEditor;
 using System.Reflection;
 using System;
@@ -57,7 +58,7 @@ public class ExpeditionTest : MonoBehaviour
     public void NewGearSorter()
     {
         InvRef = FindAnyObjectByType<Inventory>();
-        //ClearConsole();
+        ClearConsole();
 
         for (int i = 0; i < InvRef.inventorySlots.Length; i++)
         {
@@ -70,18 +71,18 @@ public class ExpeditionTest : MonoBehaviour
     }
 
     //Just clears the console log, to make it easier for me to use.
-    // public void ClearConsole()
-    // {
-    //     System.Reflection.Assembly assembly = System.Reflection.Assembly.GetAssembly(typeof(UnityEditor.SceneView));
-    //
-    //     System.Type type = assembly.GetType("UnityEditor.LogEntries");
-    //     System.Reflection.MethodInfo method = type.GetMethod("Clear");
-    //     method.Invoke(new object(), null);
-    // }
+    public void ClearConsole()
+    {
+        System.Reflection.Assembly assembly = System.Reflection.Assembly.GetAssembly(typeof(UnityEditor.SceneView));
+
+        System.Type type = assembly.GetType("UnityEditor.LogEntries");
+        System.Reflection.MethodInfo method = type.GetMethod("Clear");
+        method.Invoke(new object(), null);
+    }
 
     public void SortGear()
     {
-        //ClearConsole();
+        ClearConsole();
 
         LowestRankGearList.Clear();
         TemporaryNumber = int.MaxValue;

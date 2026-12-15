@@ -6,14 +6,11 @@ namespace UI
     {
         [SerializeField] GameObject mainMenuPanel;
         [SerializeField] GameObject storePanel;
-        [SerializeField] GameObject furnitureStorePanel;
-        [SerializeField] GameObject adventureStorePanel;
         [SerializeField] GameObject gameplayPanel;
         [SerializeField] GameObject dungeonPanel;
         [SerializeField] GameObject dungeonSelectPanel;
-        [SerializeField] GameObject dungeonDoor;
-        [SerializeField] GameObject dungeonLog;
         private PlayerSim playerSimRef;
+        [SerializeField] GameObject dungeonDoor;
 
 
         private void Start()
@@ -25,7 +22,9 @@ namespace UI
         {
             mainMenuPanel.SetActive(false);
             gameplayPanel.SetActive(true);
-            playerSimRef.currentGlobalState = PlayerSim.GlobalState.HomeState;
+            dungeonPanel.SetActive(true);
+            //storePanel.SetActive(true);
+            //SceneManager.LoadScene("SampleScene");
         }
 
         public void QuitGame()
@@ -63,27 +62,6 @@ namespace UI
         {
          gameplayPanel.SetActive(false);
          dungeonSelectPanel.SetActive(true);
-        }
-
-        public void CloseDungeonSelectMenu()
-        {
-            playerSimRef.gameObject.SetActive(true);
-            playerSimRef.currentGlobalState = PlayerSim.GlobalState.HomeState;
-            playerSimRef.MoveTo(dungeonDoor.transform.position, PlayerSim.State.Roam);
-            dungeonSelectPanel.SetActive(false);
-            gameplayPanel.SetActive(true);
-        }
-
-        public void OpenFurnitureStore()
-        {
-            furnitureStorePanel.SetActive(true);
-            adventureStorePanel.SetActive(false);
-        }
-
-        public void OpenEquipmentStore()
-        {
-            furnitureStorePanel.SetActive(false);
-            adventureStorePanel.SetActive(true);
         }
     }
 }
