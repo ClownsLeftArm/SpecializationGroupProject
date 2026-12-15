@@ -49,8 +49,44 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: maxGold
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: minGold
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
       propertyPath: enemyName
-      value: Ghoul
+      value: Lich
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: maxHealth
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: maxMagicalDamage
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: minMagicalDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: magicalResistance
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: maxPhysicalDamage
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: minPhysicalDamage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1321878176576150979, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
+      propertyPath: physicalResistance
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7489306637940108438, guid: 2676a847d32b46f44817ff98b2b455b9, type: 3}
       propertyPath: m_Name

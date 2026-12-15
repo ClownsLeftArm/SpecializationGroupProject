@@ -18,7 +18,12 @@ public class Player : MonoBehaviour
     public int dealtPhysicalDamage;
     [HideInInspector]
     public int dealtMagicalDamage;
+
+    #region Properties
+
     public float CurrentHealth => currentHealth;
+
+    #endregion
 
     private void Start()
     {

@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum BattleState
 {
@@ -31,7 +32,7 @@ public class BattleSystem : MonoBehaviour
     [SerializeField]
     float textCooldown;
 
-    [Header("Different tiered enemies")]
+    [Header("Different Tiered Enemies")]
     [Space]
     [SerializeField]
     List<Enemy> tier1Enemies = new List<Enemy>();
@@ -40,6 +41,9 @@ public class BattleSystem : MonoBehaviour
     [SerializeField]
     List<Enemy> tier3Enemies = new List<Enemy>();
 
+    List<Enemy> copyTier1Enemies = new();
+    List<Enemy> copyTier2Enemies = new();
+    List<Enemy> copyTier3Enemies = new();
     List<Enemy> defeatedEnemies = new List<Enemy>();
 
     [Header("UI References")]
@@ -47,7 +51,10 @@ public class BattleSystem : MonoBehaviour
     public GameObject outputContentBox;
     public GameObject textObject;
     public GameObject dungeonButton;
+    public Button tier2Button;
+    public Button tier3Button;
     [SerializeField] private GameObject outputLog;
+
     Player playerUnit;
     Enemy enemyUnit;
     int lootedGold;
@@ -59,6 +66,9 @@ public class BattleSystem : MonoBehaviour
     void Start()
     {
         state = BattleState.OutOfCombat;
+        copyTier1Enemies.AddRange(tier1Enemies);
+        copyTier2Enemies.AddRange(tier2Enemies);
+        copyTier3Enemies.AddRange(tier3Enemies);
     }
 
     private void StartBattle(DungeonTier tier)
@@ -122,7 +132,7 @@ public class BattleSystem : MonoBehaviour
             if (tier1Enemies.Count <= 0 || tier2Enemies.Count <= 0 || tier3Enemies.Count <= 0)
             {
                 state = BattleState.Won;
-                EndBattle();
+                StartCoroutine(EndBattle());
             }
             else
             {
@@ -156,51 +166,13 @@ public class BattleSystem : MonoBehaviour
         if (isDead)
         {
             state = BattleState.Lost;
-            EndBattle();
+            StartCoroutine(EndBattle());
         }
         else
         {
             state = BattleState.PlayerTurn;
             PlayerTurn();
         }
-    }
-
-    private void EndBattle()
-    {
-        if (state == BattleState.Won)
-        {
-            SendMessageToLog("You won the battle!", Color.lightGreen);
-        }
-        else if (state == BattleState.Lost)
-        {
-            SendMessageToLog("You lost the battle!", Color.red);
-        }
-
-        SendMessageToLog("You collected " + lootedGold + " gold coins!", Color.yellow);
-        Inventory.gold += lootedGold;
-        lootedGold = 0;
-        playerUnit.SetHealth();
-
-        dungeonButton.SetActive(true);
-
-        foreach (var enemy in defeatedEnemies)
-        {
-            switch (dungeonTier)
-            {
-                case DungeonTier.Tier1:
-                    tier1Enemies.Add(enemy);
-                    break;
-
-                case DungeonTier.Tier2:
-                    tier2Enemies.Add(enemy);
-                    break;
-
-                case DungeonTier.Tier3:
-                    tier3Enemies.Add(enemy);
-                    break;
-            }
-        }
-        defeatedEnemies.Clear();
     }
 
     private void EnemyDied()
@@ -228,6 +200,94 @@ public class BattleSystem : MonoBehaviour
                 tier3Enemies.RemoveAt(0);
                 break;
         }
+    }
+
+    private IEnumerator EndBattle()
+    {
+        if (state == BattleState.Won)
+        {
+            yield return new WaitForSeconds(textCooldown);
+
+            SendMessageToLog("You won the battle!", Color.lightGreen);
+            ResetDungeonEnemyList();
+
+            if (dungeonTier == DungeonTier.Tier1) tier2Button.interactable = true;
+            if (dungeonTier == DungeonTier.Tier2) tier3Button.interactable = true;
+
+            yield return new WaitForSeconds(textCooldown);
+            Debug.Log("The Player has conquered the dungeon!");
+        }
+        else if (state == BattleState.Lost)
+        {
+            yield return new WaitForSeconds(textCooldown);
+
+            SendMessageToLog("You lost the battle!", Color.red);
+            ClearEnemyList();
+
+            yield return new WaitForSeconds(textCooldown);
+            Debug.Log("The Player has died!");
+        }
+
+        SendMessageToLog("You collected " + lootedGold + " gold coins!", Color.yellow);
+        Inventory.gold += lootedGold;
+        lootedGold = 0;
+        playerUnit.SetHealth();
+
+        dungeonButton.SetActive(true);
+
+        if (state == BattleState.Won && dungeonTier == DungeonTier.Tier3)
+        {
+            PlayerWon();
+        }
+    }
+
+    private void ResetDungeonEnemyList()
+    {
+        foreach (Enemy enemy in defeatedEnemies)
+        {
+            switch (dungeonTier)
+            {
+                case DungeonTier.Tier1:
+                    tier1Enemies.Add(enemy);
+                    break;
+
+                case DungeonTier.Tier2:
+                    tier2Enemies.Add(enemy);
+                    break;
+
+                case DungeonTier.Tier3:
+                    tier3Enemies.Add(enemy);
+                    break;
+            }
+        }
+
+        defeatedEnemies.Clear();
+    }
+
+    private void ClearEnemyList()
+    {
+        switch (dungeonTier)
+        {
+            case DungeonTier.Tier1:
+                tier1Enemies.Clear();
+                tier1Enemies.AddRange(copyTier1Enemies);
+                break;
+
+            case DungeonTier.Tier2:
+                tier2Enemies.Clear();
+                tier2Enemies.AddRange(copyTier2Enemies);
+                break;
+
+            case DungeonTier.Tier3:
+                tier3Enemies.Clear();
+                tier3Enemies.AddRange(copyTier3Enemies);
+                break;
+        }
+    }
+
+    private void PlayerWon()
+    {
+        Debug.Log("yipee you won man... GOOD FUCKING JOB MAN... :)");
     }
 
     public void SendMessageToLog(string textToSend, Color color)
