@@ -10,6 +10,7 @@ public class SmartObject : MonoBehaviour
     public Transform InteractionPoint;
     public GameObject Body;
     public GameObject Arrow;
+    public Material furnitureMaterial;
     public bool isPlaced = false;
     private void Start()
     {

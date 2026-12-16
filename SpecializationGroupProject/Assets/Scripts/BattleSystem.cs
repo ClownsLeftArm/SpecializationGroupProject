@@ -27,7 +27,7 @@ public class BattleSystem : MonoBehaviour
 
     public BattleState state;
     public DungeonTier dungeonTier;
-
+    private PlayerSim playerSimRef;
     public GameObject player;
     [SerializeField]
     float textCooldown;
@@ -65,6 +65,7 @@ public class BattleSystem : MonoBehaviour
 
     void Start()
     {
+        playerSimRef = FindAnyObjectByType<PlayerSim>();
         state = BattleState.OutOfCombat;
         copyTier1Enemies.AddRange(tier1Enemies);
         copyTier2Enemies.AddRange(tier2Enemies);
@@ -227,6 +228,9 @@ public class BattleSystem : MonoBehaviour
             yield return new WaitForSeconds(textCooldown);
             Debug.Log("The Player has died!");
         }
+        playerSimRef.gameObject.SetActive(true);
+        playerSimRef.currentGlobalState = PlayerSim.GlobalState.HomeState;
+        playerSimRef.MoveTo(new Vector3(0, 0, 0) , PlayerSim.State.Roam);
 
         SendMessageToLog("You collected " + lootedGold + " gold coins!", Color.yellow);
         Inventory.gold += lootedGold;

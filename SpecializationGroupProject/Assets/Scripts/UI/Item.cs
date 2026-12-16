@@ -11,6 +11,7 @@ public class Item : ScriptableObject
     [SerializeField] public int Magic;
     [SerializeField] public int Defence;
     [SerializeField] public int Cost;
+    [SerializeField] public GameObject furniturePrefab;
     
     public GameObject prefab;
 

@@ -190,7 +190,7 @@ public class PlayerSim : MonoBehaviour
                     msg = $"Sim Chose to Drink -> Because thirsty";
                     break;
                 case "Sleep":
-                    msg = $"Sim Chose to Sleep -> Because Low enery";
+                    msg = $"Sim Chose to Sleep -> Because Low energy";
                     break;
                
             }
@@ -328,7 +328,7 @@ public class PlayerSim : MonoBehaviour
         newMessage.textMessageObject = newText.GetComponent<TMP_Text>();
         newMessage.textMessageObject.text = newMessage.text;
         newMessage.textMessageObject.color = color;
-        newMessage.textMessageObject.fontSize = fontSize; 
+        //newMessage.textMessageObject.fontSize = fontSize; 
 
         MessageStack.Push(newMessage);
         //messageList.Add(newMessage);

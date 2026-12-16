@@ -10,17 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e33cc65b15449c24997040532ec914f9, type: 3}
-  m_Name: FurnitureItem
+  m_Name: Sink
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureItem
-  itemSprite: {fileID: 0}
+  itemSprite: {fileID: 21300000, guid: 808af6b648b387045aede353eab585b7, type: 3}
   slotTag: 7
   ItemScore: 0
   Physical: 0
   Magic: 0
   Defence: 0
   Cost: 0
+  furniturePrefab: {fileID: 5044599409572891428, guid: c57567aa634dd124897fd34992676b2a, type: 3}
   prefab: {fileID: 0}
-  furnitureSprite: {fileID: 0}
-  furnitureSlotTag: 0
   actionData: {fileID: 11400000, guid: 10b27cc5168fa1d4185b385c78b0a66e, type: 2}
   furnitureCost: 0

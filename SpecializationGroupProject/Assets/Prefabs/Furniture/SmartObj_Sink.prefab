@@ -51,6 +51,8 @@ MonoBehaviour:
   InteractionPoint: {fileID: 822180246246163121}
   Body: {fileID: 8486476219637044575}
   Arrow: {fileID: 6513945166768800904}
+  furnitureMaterial: {fileID: 2100000, guid: a600e377e6c9f334e8d5df3e8736d074, type: 2}
+  isPlaced: 0
 --- !u!1 &6513945166768800904
 GameObject:
   m_ObjectHideFlags: 0
@@ -261,7 +263,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: a600e377e6c9f334e8d5df3e8736d074, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

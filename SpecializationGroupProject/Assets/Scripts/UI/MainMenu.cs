@@ -13,6 +13,7 @@ namespace UI
         [SerializeField] GameObject dungeonSelectPanel;
         [SerializeField] GameObject dungeonDoor;
         [SerializeField] GameObject dungeonLog;
+        [SerializeField] ObjectGrid placementGrid;
         private PlayerSim playerSimRef;
 
 
@@ -84,6 +85,16 @@ namespace UI
         {
             furnitureStorePanel.SetActive(false);
             adventureStorePanel.SetActive(true);
+        }
+
+        public void StartPlacementMode()
+        {
+            if (Inventory.heldItem.myItem.slotTag != SlotTag.Tfurniture) return;
+            storePanel.SetActive(false);
+            placementGrid.SelectObj(Inventory.heldItem.myItem.furniturePrefab);
+            placementGrid.gridState = ObjectGrid.GridState.placing;
+            Destroy(Inventory.heldItem.gameObject);
+            gameplayPanel.SetActive(true);
         }
     }
 }

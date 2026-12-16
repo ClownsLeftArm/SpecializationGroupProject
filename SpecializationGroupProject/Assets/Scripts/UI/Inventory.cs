@@ -21,6 +21,7 @@ private Player PlayerObjectRef;
 
 [SerializeField] Transform draggablesTransform;
 [SerializeField] InventoryItem itemPrefab;
+public GameObject visualHeldItem;
 
 [Header("Item List")]
 [SerializeField] public Item[] items;

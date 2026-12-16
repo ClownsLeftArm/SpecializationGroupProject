@@ -38,7 +38,7 @@ public class GearRatingAndRecomendation : MonoBehaviour
     void Start()
     {
         //sets a reference to the inventory
-        InvRef = FindAnyObjectByType<Inventory>();
+        InvRef = FindAnyObjectByType<Inventory>(FindObjectsInactive.Include);
         BatLogRef = FindAnyObjectByType<BattleSystem>();
         
 

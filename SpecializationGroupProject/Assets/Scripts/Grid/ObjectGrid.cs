@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using TMPro;
-using TreeEditor;
 using Unity.AI.Navigation;
 using Unity.Mathematics;
 using UnityEngine;
@@ -53,7 +50,7 @@ public class ObjectGrid : MonoBehaviour
     private bool isOdd;
     private bool canPlace = false;
     private PlayerSim playerSim;
-    private GridState gridState;
+    public GridState gridState;
 
 
 
@@ -235,7 +232,7 @@ public class ObjectGrid : MonoBehaviour
     {
         if (!canPlace || !ObjToPlace) return;
         ObjToPlace.isPlaced = true;
-        objRenderer.material.color = Color.grey;
+        objRenderer.material = ObjToPlace.furnitureMaterial;
         //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
         ObjToPlace.transform.position = GetPlacementPos(ObjToPlace);
         ObjToPlace = null;
