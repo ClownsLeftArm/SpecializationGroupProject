@@ -16,4 +16,4 @@ MonoBehaviour:
   actionLength: 20
   ads:
   - need: {fileID: 11400000, guid: 4bbae878181c2584a8a5f59cc29a4736, type: 2}
-    gain: 80
+    gain: 60

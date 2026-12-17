@@ -9,6 +9,9 @@ public class StoreButtonBehaviour : MonoBehaviour
     [SerializeField] GameObject ChestplatePanel;
     [SerializeField] GameObject LeggingsPanel;
     [SerializeField] GameObject InventoryPanel;
+    [SerializeField] GameObject EfurniturePanel;
+    [SerializeField] GameObject TfurniturePanel;
+    [SerializeField] GameObject HfurniturePanel;
     [SerializeField] TMP_Text GoldText;
 
 
@@ -51,6 +54,27 @@ public class StoreButtonBehaviour : MonoBehaviour
         HelmetPanel.SetActive(false);
         ChestplatePanel.SetActive(false);
         LeggingsPanel.SetActive(true);
+    }
+
+    public void OpenEFurnitureTab()
+    {
+        EfurniturePanel.SetActive(true);
+        HfurniturePanel.SetActive(false);
+        TfurniturePanel.SetActive(false);
+    }
+    
+    public void OpenTFurnitureTab()
+    {
+        TfurniturePanel.SetActive(true);
+        HfurniturePanel.SetActive(false);
+        EfurniturePanel.SetActive(false);
+    }
+    
+    public void OpenHFurnitureTab()
+    {
+        HfurniturePanel.SetActive(true);
+        TfurniturePanel.SetActive(false);
+        EfurniturePanel.SetActive(false);
     }
     
     

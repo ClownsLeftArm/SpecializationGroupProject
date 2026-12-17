@@ -105,7 +105,7 @@ namespace UI
                 Debug.Log("Dstroying Object!");
             }
             
-            if (Inventory.heldItem.myItem.slotTag != SlotTag.Tfurniture) return;
+            if (Inventory.heldItem.myItem.slotTag != SlotTag.Furniture) return;
             CloseStore();
             placementGrid.SelectObj(Inventory.heldItem.myItem.furniturePrefab);
             placementGrid.SwitchState(ObjectGrid.GridState.placing);
