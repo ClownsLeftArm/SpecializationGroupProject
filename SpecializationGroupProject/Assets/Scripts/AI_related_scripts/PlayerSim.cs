@@ -79,7 +79,6 @@ public class PlayerSim : MonoBehaviour
 
     void Update()
     {
-        timeInState += Time.deltaTime;
 
         switch (currentGlobalState)
         {
@@ -94,7 +93,7 @@ public class PlayerSim : MonoBehaviour
                     {
                         SendMessageToLog("Can't enter dungeon -> because needs aren't satisfied", Color.red);
                         currentGlobalState = GlobalState.HomeState;
-                        currentState = State.Roam;
+                        EnterState(State.Roam);
                         return;
                     }
                     mainMenuRef.OpenDungeonSelectMenu();
@@ -106,6 +105,7 @@ public class PlayerSim : MonoBehaviour
 
         if (currentGlobalState == GlobalState.DungeonState) return;
 
+        timeInState += Time.deltaTime;
         switch (currentState)
         {
             case State.Idle:
@@ -301,7 +301,7 @@ public class PlayerSim : MonoBehaviour
 
     private void GetNewRandomPosition()
     {
-        Vector3 randomPos = UnityEngine.Random.insideUnitSphere * patrolRadius/* + transform.position*/;
+        Vector3 randomPos = UnityEngine.Random.insideUnitSphere * patrolRadius;
         NavMeshHit hit;
         NavMesh.SamplePosition(randomPos, out hit, patrolRadius, 1);
         MoveTo(hit.position, State.Roam);
