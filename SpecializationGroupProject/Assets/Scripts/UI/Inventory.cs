@@ -38,6 +38,12 @@ public GameObject visualHeldItem;
         UpdateStats(null, null);
     }
 
+    private void OnEnable()
+    {
+        GoldDisplayCode goldDisplayRef = FindAnyObjectByType<GoldDisplayCode>();
+        goldDisplayRef.UpdateGoldAmount();
+    }
+
     public void SpawnInventoryItem()
     {
         Item randomItem;

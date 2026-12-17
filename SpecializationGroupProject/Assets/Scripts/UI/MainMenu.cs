@@ -102,7 +102,7 @@ namespace UI
             if (placementGrid.ObjToPlace != null)
             {
                 DestroyImmediate(placementGrid.ObjToPlace.gameObject);
-                Debug.Log("Dstroying Object!");
+                Debug.Log("Destroying Object!");
             }
             
             if (Inventory.heldItem.myItem.slotTag != SlotTag.Furniture) return;

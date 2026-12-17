@@ -7,11 +7,10 @@ public class StoreItem : MonoBehaviour
 {
     //store stuff
     [SerializeField] public Item ItemToBuy;
-    [SerializeField] TextMeshProUGUI ItemName;
-    [SerializeField] Image ItemImage;
+    [SerializeField] public TextMeshProUGUI ItemName;
+    [SerializeField] public Image ItemImage;
     [SerializeField] TextMeshProUGUI ItemStatsText;
-    [SerializeField] TextMeshProUGUI ItemCostText;
-    [SerializeField] TMP_Text goldText;
+    [SerializeField] public TextMeshProUGUI ItemCostText;
 
     public SlotTag ItemSlotTag;
 
@@ -30,8 +29,6 @@ public class StoreItem : MonoBehaviour
     private void Start()
     {
         StatText = "Physical: " + ItemToBuy.Physical + "\n" + "Magical: " + ItemToBuy.Magic + "\n" + "Defence: " + ItemToBuy.Defence;
-        TextMeshProUGUI goldTextRef = GameObject.Find("GoldText").GetComponent<TextMeshProUGUI>();
-        goldText =  goldTextRef;
         inventoryRef = FindAnyObjectByType<Inventory>();
         
         for (int i = 0; i < emptySlots.Length; i++)
@@ -43,11 +40,10 @@ public class StoreItem : MonoBehaviour
         ItemImage.sprite = ItemToBuy.itemSprite;
         ItemName.text = ItemToBuy.name;
         ItemStatsText.text = StatText;
-        ItemCostText.text = ItemToBuy.Cost + "Gold";
-        goldText.text = goldText.text;
+        ItemCostText.text = ItemToBuy.Cost + " Gold";
     }
 
-    public void BuyItemFunction()
+    public virtual void BuyItemFunction()
     {   
         GoldDisplayCode goldDisplayRef = FindAnyObjectByType<GoldDisplayCode>();
         if(Inventory.gold >= ItemToBuy.Cost)

@@ -46,7 +46,6 @@ public class GearRatingAndRecomendation : MonoBehaviour
         foreach(StoreItem storeItem in FindObjectsByType<StoreItem>(FindObjectsInactive.Include))
         {
             StoreItemList.Add (storeItem);
-            print(storeItem.ItemToBuy.name);
         }
     }
 

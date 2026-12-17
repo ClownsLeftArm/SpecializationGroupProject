@@ -18,7 +18,6 @@ MonoBehaviour:
   Physical: 0
   Magic: 0
   Defence: 0
-  Cost: 0
+  Cost: 300
   furniturePrefab: {fileID: 5044599409572891428, guid: eacb7a3aea451f4439dea47a5884b743, type: 3}
   prefab: {fileID: 0}
-  furnitureCost: 50
