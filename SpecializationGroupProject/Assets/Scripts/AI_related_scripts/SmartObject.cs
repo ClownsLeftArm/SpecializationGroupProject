@@ -14,7 +14,6 @@ public class SmartObject : MonoBehaviour
     public bool isPlaced = false;
     private void Start()
     {
-        //SetInteractionPointPos();
 
         transform.localScale = transform.localScale * 0.99f; //to avoid the object being e.g exactly 4 and occuping tiles its not overlapping
     }
@@ -38,7 +37,6 @@ public class SmartObject : MonoBehaviour
         {
             for (int j = -1; j <= 1; j++)
             {
-                //if (i == 0 && j == 0) continue;
                 if (math.abs(i) == math.abs(j)) continue;
                 Vector3 newEdge = new Vector3(start.x + localScaleX / 2 * i, start.y, start.z + localScaleZ / 2 * j);
                 edgePositions.Add(newEdge);
@@ -57,26 +55,9 @@ public class SmartObject : MonoBehaviour
         
     }
 
-    //private void SetInteractionPointPos()
-    //{
-    //    Vector3 newPos = new Vector3(transform.position.x, 0, transform.localScale.z + transform.position.z);
-    //    InteractionPoint.position = newPos;
-    //}
-
     private void OnDrawGizmos()
     {
-        //Vector3 start = transform.position;
-        //for (int i = -1; i <= 1; i++)
-        //{
-        //    for (int j = -1; j <= 1; j++)
-        //    {
-        //        //if (i == 0 && j == 0) continue;
-        //        if (math.abs(i) == math.abs(j)) continue;
-        //        Vector3 newEdge = new Vector3(start.x + Body.transform.localScale.x/2 * i, start.y, start.z + Body.transform.localScale.z/2 * j);
-        //        Gizmos.color = Color.yellow;
-        //        Gizmos.DrawSphere(newEdge, .25f);
-        //    }
-        //}
+       
 
         List<Vector3> edges = GetEdgeVertex(this).ToList();
         foreach (Vector3 v in edges)

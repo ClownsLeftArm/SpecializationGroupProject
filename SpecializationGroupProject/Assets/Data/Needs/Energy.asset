@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NeedType
   startValue: 20
   DecayAmount: 1
+  dungeonMinReqValue: 50
   urgencyCurve: 1
