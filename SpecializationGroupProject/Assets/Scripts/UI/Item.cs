@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum SlotTag{None, Head, Chest, Legs, Weapon, Efurniture, Hfurniture, Tfurniture} //Defines different equipment slots
+public enum SlotTag{None, Head, Chest, Legs, Weapon, Furniture} //Defines different equipment slots
 [CreateAssetMenu(fileName = "Item", menuName = "Scriptable Objects/Item")]
 public class Item : ScriptableObject
 {
