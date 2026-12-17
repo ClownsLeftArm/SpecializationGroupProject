@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da69f1c24d01d7342980390f45774b41, type: 3}
+  m_Name: ChainmailChestplate
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemSprite: {fileID: 21300000, guid: ef0fa387253330f44b50a6d1045920c8, type: 3}
+  slotTag: 2
+  ItemScore: 900
+  Physical: 0
+  Magic: 0
+  Defence: 201
+  Cost: 200
+  furniturePrefab: {fileID: 0}
+  prefab: {fileID: 2030312310120502316, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}

@@ -130,7 +130,6 @@ public class GearRatingAndRecomendation : MonoBehaviour
             else if(TempItem == null)
             {
                 BatLogRef.SendMessageToLog("Slot: " + UnequipedGearSlotList[i].slotTag + " is empty, buy item: " + RecomendItemFromStore(UnequipedGearSlotList[i].slotTag, 0).name, Color.yellow);
-                //print("store recomendation");
                 print("Slot: " + UnequipedGearSlotList[i].slotTag + " is empty, buy item: " + RecomendItemFromStore(UnequipedGearSlotList[i].slotTag,0).name);
                 
             }
@@ -218,44 +217,51 @@ public class GearRatingAndRecomendation : MonoBehaviour
         Item TempLowestEquiped;
         Item TempHighestInvOfType;
 
-        //sets these 2 to Lowest ranked equiped item, and highest ranked
-        TempLowestEquiped = PickOutLowestEquipedGear();
-        TempHighestInvOfType = PickOutHighestInvGear(TempLowestEquiped.slotTag);
+        //sets these 2 to Lowest ranked equiped item, and highest ranked inventory item with same tag
+        
 
-        //
-        if (TempHighestInvOfType != null)
+        for(int i = 0; i < EquipedGearSlotList.Count; i++)
         {
-            if (TempHighestInvOfType.ItemScore > TempLowestEquiped.ItemScore)
+            TempLowestEquiped = EquipedGearSlotList[i].slottedItem.myItem;
+            TempHighestInvOfType = PickOutHighestInvGear(TempLowestEquiped.slotTag);
+            //if there is an item of same type in inventory
+            if (TempHighestInvOfType != null)
             {
-                print("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType);
-                BatLogRef.SendMessageToLog("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType, Color.yellow);
+                //if that item in inventorys score is better than equiped item
+                if (TempHighestInvOfType.ItemScore > TempLowestEquiped.ItemScore)
+                {
+                    print("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType);
+                    BatLogRef.SendMessageToLog("Replace " + TempLowestEquiped + " With " + TempHighestInvOfType + " Because that items score is higher than your equiped item", Color.yellow);
+                }
+                else if (TempHighestInvOfType.ItemScore < TempLowestEquiped.ItemScore)
+                {
+                    print("No item better than: " + TempLowestEquiped);
+                    BatLogRef.SendMessageToLog("No item better than: " + TempLowestEquiped, Color.yellow);
+                    //check if there is better item in store
+                    if (RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
+                    {
+                        print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
+                        BatLogRef.SendMessageToLog("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore).name + " From store is better than " + TempLowestEquiped.name + "Cause its score is higher and you can afford it", Color.yellow);
+                    }
+                }
             }
-            else if(TempHighestInvOfType.ItemScore < TempLowestEquiped.ItemScore)
+            else
             {
-                print("No item better than: " + TempLowestEquiped);
-                BatLogRef.SendMessageToLog("No item better than: " + TempLowestEquiped, Color.yellow);
+                print("Nothing to replace: " + TempLowestEquiped + "with");
+                BatLogRef.SendMessageToLog("Nothing to replace: " + TempLowestEquiped + "with", Color.yellow);
                 //check if there is better item in store
                 if (RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
                 {
                     print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
                     BatLogRef.SendMessageToLog("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it", Color.yellow);
+
                 }
+
             }
-        }
-        else
-        {
-            print("Nothing to replace: " + TempLowestEquiped + "with");
-            BatLogRef.SendMessageToLog("Nothing to replace: " + TempLowestEquiped + "with", Color.yellow);
-            //check if there is better item in store
-            if (RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) != null)
-            {
-                print("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it");
-                BatLogRef.SendMessageToLog("Item: " + RecomendItemFromStore(TempLowestEquiped.slotTag, TempLowestEquiped.ItemScore) + " From store is better than" + TempLowestEquiped.name + " and you can afford it", Color.yellow);
-                
-            }
-            
         }
     }
+
+        
 
    
 
