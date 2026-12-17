@@ -244,6 +244,11 @@ public class BattleSystem : MonoBehaviour
         {
             PlayerWon();
         }
+
+        foreach(NeedType n in playerSimRef.needTypes)
+        {
+            playerSimRef.needs[n] -= playerSimRef.needs[n] * .5f;
+        }
     }
 
     private void ResetDungeonEnemyList()

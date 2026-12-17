@@ -9,8 +9,6 @@ public class NeedType : ScriptableObject
 
     public float Urgency(float value)
     {
-        //float urgencyValue = Mathf.Clamp01(value/100f); --> this made the player take the worst obj due to, when the value is larger --> means a higher score (opposite of what we want)
-        //float urgencyValue = Mathf.Clamp01(100f/value);
         float urgencyValue = (100f/value);
 
         switch (urgencyCurve)

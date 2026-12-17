@@ -434,7 +434,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &618166249
 RectTransform:
   m_ObjectHideFlags: 0
@@ -567,7 +567,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &695906466
 RectTransform:
   m_ObjectHideFlags: 0
@@ -944,7 +944,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1085935562
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1842,6 +1842,8 @@ MonoBehaviour:
   tileContainer: {fileID: 1540399406}
   RemovalWarningUI: {fileID: 0}
   gridState: 0
+  toggleButton: {fileID: 0}
+  cancelText: {fileID: 0}
   ObjToPlace: {fileID: 1444092274}
   tilesPerRow: 0
   tileSize: 2

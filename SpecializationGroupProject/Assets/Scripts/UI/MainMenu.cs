@@ -93,7 +93,7 @@ namespace UI
             {
                 if (placementGrid.ObjToPlace != null)
                 {
-                    storePanel.SetActive(false);
+                    CloseStore();
                     placementGrid.SwitchState(ObjectGrid.GridState.placing);
                     gameplayPanel.SetActive(true);
                 }
@@ -106,7 +106,7 @@ namespace UI
             }
             
             if (Inventory.heldItem.myItem.slotTag != SlotTag.Tfurniture) return;
-            storePanel.SetActive(false);
+            CloseStore();
             placementGrid.SelectObj(Inventory.heldItem.myItem.furniturePrefab);
             placementGrid.SwitchState(ObjectGrid.GridState.placing);
             Destroy(Inventory.heldItem.gameObject);

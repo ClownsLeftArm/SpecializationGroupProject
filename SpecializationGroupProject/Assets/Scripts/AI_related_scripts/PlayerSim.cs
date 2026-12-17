@@ -80,7 +80,6 @@ public class PlayerSim : MonoBehaviour
     void Update()
     {
         timeInState += Time.deltaTime;
-        //Debug.Log($"action: {currentState}");
 
         switch (currentGlobalState)
         {
@@ -91,9 +90,16 @@ public class PlayerSim : MonoBehaviour
             case GlobalState.DungeonState:
                 if (Arrived())
                 {
+                    if (Choose() != null)
+                    {
+                        SendMessageToLog("Can't enter dungeon -> because needs aren't satisfied", Color.red);
+                        currentGlobalState = GlobalState.HomeState;
+                        currentState = State.Roam;
+                        return;
+                    }
                     mainMenuRef.OpenDungeonSelectMenu();
                     this.gameObject.SetActive(false);
-                    Debug.Log("Dungeon Select");
+
                 }
                 break;
         }
@@ -135,7 +141,6 @@ public class PlayerSim : MonoBehaviour
                 // is it interuppting to early??
                 if (done || interrupt)
                 {
-                    //EnterState(State.Roam);
                     Pick();
                 }
                 
@@ -145,7 +150,6 @@ public class PlayerSim : MonoBehaviour
 
     private void Pick()
     {
-        //Debug.Log("pick");
         pickIntervallCounter = 0;
 
         NeedsChoice? next = Choose();
@@ -168,7 +172,6 @@ public class PlayerSim : MonoBehaviour
         if (next == null)
         {
             EnterState(State.Roam);
-            Debug.LogError("null --> needs Satisfied");
         }
         else
         {
@@ -212,7 +215,6 @@ public class PlayerSim : MonoBehaviour
             foreach (ActionData action in obj.actions)
             {
                 float score = (ScoreAction(action) - (1f + dist * distanceFallof)) / 100f; //dividing with 100 to avoid having so large values
-                //Debug.Log($"ScoreCalc: ({action.displayName}) {ScoreAction(action)} - (1f + {dist} * {distanceFallof}) / 100 = Score: {score}");
 
                 if (score > bestScore)
                 {
@@ -246,7 +248,6 @@ public class PlayerSim : MonoBehaviour
         {
             if (n.Value < needEmergencyThreshold && currentChoice.action == null || Array.TrueForAll(currentChoice.action.ads, a => a.need != n.Key))
             {
-                //Debug.LogError("Interupted action");
                 return true;
             }
         }
@@ -275,7 +276,7 @@ public class PlayerSim : MonoBehaviour
     {
         foreach(Advertisement ad in action.ads)
         {
-            // calculates how much to gain so the time the actyion take and the amount the action should give is correct. ex: actionTime = 10, gain = 30, --> should get deltatime * 3 to get 30 gain in 10 sec 
+            // calculates how much to gain so the time the action take and the amount the action should give is correct. ex: actionTime = 10, gain = 30, --> should get deltatime * 3 to get 30 gain in 10 sec 
             float adGain = ad.gain / ActionTime;
             needs[ad.need] = Mathf.Clamp(needs[ad.need] + Time.deltaTime * adGain/* * ad.gain*/ /* / action.actionLength * timeInState*/, 0, 100);
         }
@@ -310,7 +311,6 @@ public class PlayerSim : MonoBehaviour
     public void GetSmartObjects()
     {
         smartObjects.Clear();
-        //smartObjects.AddRange(FindObjectsByType<SmartObject>().ToList());
         List<SmartObject> objects = FindObjectsByType<SmartObject>().ToList();
         foreach(SmartObject obj in objects)
         {
@@ -328,10 +328,8 @@ public class PlayerSim : MonoBehaviour
         newMessage.textMessageObject = newText.GetComponent<TMP_Text>();
         newMessage.textMessageObject.text = newMessage.text;
         newMessage.textMessageObject.color = color;
-        //newMessage.textMessageObject.fontSize = fontSize; 
 
         MessageStack.Push(newMessage);
-        //messageList.Add(newMessage);
     }
     private void OnDrawGizmos()
     {
@@ -340,18 +338,5 @@ public class PlayerSim : MonoBehaviour
         
     }
 
-    //private void OnGUI()
-    //{
-    //    int offsetIndex = 0;
-
-    //    GUI.Label(new Rect(10, 10, 1000, 100), $"State: {currentState}");
-
-    //    int startPos = 100;
-    //    foreach (NeedType n in needTypes)
-    //    {
-    //        offsetIndex++;
-    //        GUI.Label(new Rect(10, startPos + 20 * offsetIndex, 1000, 100), $"{n.name}: {needs[n]}");
-    //    }
-    //}
 
 }

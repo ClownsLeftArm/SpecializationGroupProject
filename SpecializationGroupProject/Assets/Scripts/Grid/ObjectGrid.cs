@@ -57,7 +57,6 @@ public class ObjectGrid : MonoBehaviour
 
 
 
-    //public int tilesXrow, tilesZrow;
     [SerializeField]
     public SmartObject ObjToPlace;
     public const float yPosStart = 0.5f;
@@ -70,7 +69,6 @@ public class ObjectGrid : MonoBehaviour
 
     private void Awake()
     {
-        //tileSize = transform.localScale.x / tilesPerRow;
         tilesPerRow = (int)(transform.localScale.x / tileSize);
         
 
@@ -79,14 +77,6 @@ public class ObjectGrid : MonoBehaviour
         
     }
 
-    private void OnEnable()
-    {
-        // display grid
-    }
-    private void OnDisable()
-    {
-        // hide grid
-    }
     void Start()
     {
         surface = GetComponent<NavMeshSurface>();
@@ -95,17 +85,11 @@ public class ObjectGrid : MonoBehaviour
         UpdateOccupiedTiles();
         SwitchState(GridState.idle);
         
-        //turn of grid on start
-        //Toggle();
-
-        //hide grid
-        //tileContainer.gameObject.SetActive(false);
 
     }
 
     void Update()
     {
-        //if (!GridIsActive) return;
         if (gridState == GridState.idle) return;
 
         PlayerInput();
@@ -113,7 +97,7 @@ public class ObjectGrid : MonoBehaviour
 
     private void UpdateGhostObjPos()
     {
-        if (ObjToPlace == null)             // might not refresh when switching objects..................................................
+        if (ObjToPlace == null)
         {
             objRenderer = null;
             InteractionPoint = null;
@@ -135,7 +119,6 @@ public class ObjectGrid : MonoBehaviour
 
             canPlace = CheckCanPlace(SnappedPos, SnappedInteractionPos);
 
-            //to be placed at the mousePos
             ObjToPlace.transform.position = SnappedPos;
 
             //to be placed on the floor correctly
@@ -203,6 +186,11 @@ public class ObjectGrid : MonoBehaviour
 
     private void PlacingInput()
     {
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            SwitchState(GridState.idle);
+        }
+        
         if (!ObjToPlace) return;
 
         //placement input from the player
@@ -212,11 +200,6 @@ public class ObjectGrid : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            SwitchState(GridState.idle);
-        }
-        
         //rotate input
         if (Input.GetKeyDown(KeyCode.Q))
         {
@@ -248,7 +231,6 @@ public class ObjectGrid : MonoBehaviour
         if (!canPlace || !ObjToPlace) return;
         ObjToPlace.isPlaced = true;
         objRenderer.material = ObjToPlace.furnitureMaterial;
-        //ObjToPlace.transform.position = GetSnappedPos(ObjToPlace.transform.position);
         ObjToPlace.transform.position = GetPlacementPos(ObjToPlace);
         ObjToPlace = null;
         UpdateOccupiedTiles();
@@ -272,18 +254,14 @@ public class ObjectGrid : MonoBehaviour
 
             if (!hitObj) 
             {
-                Debug.Log("didn't hit an object");
                 return;
             }
             
-            Debug.Log("We hit an object");
             
             if (smartObj)
             {
-                Debug.Log("What we hit was a smartobject");
                 if (!PlayerHaveEnoughSmartObjs(smartObj))
                 {
-                    Debug.LogError("Can't remove because the sim needs to have a way to gain the needs back");
                     return;
                 }
                 DestroyImmediate(hitObj);
@@ -365,8 +343,6 @@ public class ObjectGrid : MonoBehaviour
             foreach(Vector3 e in edges)
             {
                 Vector3 snapped = GetSnappedPos(e);
-                //Debug.Log("original: " + e);
-                //Debug.Log("snapped: " + snapped);
                 OccupiedTiles.Add(snapped);
             }
             
@@ -399,7 +375,6 @@ public class ObjectGrid : MonoBehaviour
 
     private void CreateGrid()
     {
-        //Debug.Log("is odd = " + isOdd);
         if (isOdd)
         {
             //create from the middle of the ground plane (odd numbers)
@@ -409,8 +384,7 @@ public class ObjectGrid : MonoBehaviour
                 {
                     Vector3 TilePos = GetSnappedPos(GetTilePos(x, z));
                     TilesOnGround.Add(TilePos);
-                    Tile newTile = new Tile(false, TilePos/* + transform.position*//* + gridStartPos.position*/ /*+ Vector3.one*/, GetTileScale(), tileContainer);
-                    //Debug.Log($"x: {x + tilesPerRow / 2}, z: {z + tilesPerRow / 2}");
+                    Tile newTile = new Tile(false, TilePos, GetTileScale(), tileContainer);
                     grid[x + tilesPerRow / 2, z + tilesPerRow / 2] = newTile;
                 }
             }
@@ -424,7 +398,7 @@ public class ObjectGrid : MonoBehaviour
                 {
                     Vector3 TilePos = GetSnappedPos(GetTilePos(x, z));
                     TilesOnGround.Add(TilePos);
-                    Tile newTile = new Tile(false, TilePos/* + transform.position*//* + gridStartPos.position*/ /*+ Vector3.one*/, GetTileScale(), tileContainer);
+                    Tile newTile = new Tile(false, TilePos, GetTileScale(), tileContainer);
                     grid[x + tilesPerRow / 2, z + tilesPerRow / 2] = newTile;
                 }
             }
@@ -516,17 +490,6 @@ public class ObjectGrid : MonoBehaviour
     
     private void OnDrawGizmos()
     {
-        //if (grid == null) return;
-
-        //for (int x = 0; x < grid.GetLength(0); x++)
-        //{
-        //    for (int z = 0; z < grid.GetLength(1); z++)
-        //    {
-        //        Tile currentTile = grid[x, z];
-        //        Gizmos.color = currentTile.isOccupied ? Color.red : Color.green;
-        //        Gizmos.DrawWireCube(currentTile.pos + Vector3.one * 1, currentTile.Scale);
-        //    }
-        //}
 
         foreach (Vector3 v in TilesOnGround)
         {
