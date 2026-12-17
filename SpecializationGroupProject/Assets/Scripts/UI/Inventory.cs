@@ -9,6 +9,7 @@ public class Inventory : MonoBehaviour
 public static Inventory Singleton;
 public static InventoryItem heldItem;
 public static int gold = 500;
+[SerializeField] private int startGold;
 
 [SerializeField] private TextMeshProUGUI PhysicalStatText;
 [SerializeField] private TextMeshProUGUI MagicalStatText;

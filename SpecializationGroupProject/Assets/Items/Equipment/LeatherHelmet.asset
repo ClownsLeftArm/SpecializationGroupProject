@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   itemSprite: {fileID: 21300000, guid: 5e8f3452c8c41d64cb70129fc974178d, type: 3}
   slotTag: 1
-  ItemScore: 159
-  Physical: 35
-  Magic: 27
-  Defence: 68
+  ItemScore: 1560
+  Physical: 0
+  Magic: 0
+  Defence: 25
+  Cost: 25
+  furniturePrefab: {fileID: 0}
   prefab: {fileID: 2030312310120502316, guid: a25f6db9fd0d7d14fac456a328f535df, type: 3}

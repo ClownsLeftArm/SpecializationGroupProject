@@ -52,7 +52,7 @@ public class SmartObject : MonoBehaviour
     {
         if (Arrow && isPlaced)
         {
-            Destroy(Arrow);
+            DestroyImmediate(Arrow);
         }
         
     }

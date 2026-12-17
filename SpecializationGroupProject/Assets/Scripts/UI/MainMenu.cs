@@ -89,10 +89,26 @@ namespace UI
 
         public void StartPlacementMode()
         {
+            if (Inventory.heldItem == null) 
+            {
+                if (placementGrid.ObjToPlace != null)
+                {
+                    storePanel.SetActive(false);
+                    placementGrid.SwitchState(ObjectGrid.GridState.placing);
+                    gameplayPanel.SetActive(true);
+                }
+                return;
+            }
+            if (placementGrid.ObjToPlace != null)
+            {
+                DestroyImmediate(placementGrid.ObjToPlace.gameObject);
+                Debug.Log("Dstroying Object!");
+            }
+            
             if (Inventory.heldItem.myItem.slotTag != SlotTag.Tfurniture) return;
             storePanel.SetActive(false);
             placementGrid.SelectObj(Inventory.heldItem.myItem.furniturePrefab);
-            placementGrid.gridState = ObjectGrid.GridState.placing;
+            placementGrid.SwitchState(ObjectGrid.GridState.placing);
             Destroy(Inventory.heldItem.gameObject);
             gameplayPanel.SetActive(true);
         }

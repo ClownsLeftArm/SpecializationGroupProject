@@ -54,6 +54,7 @@ public class BattleSystem : MonoBehaviour
     public Button tier2Button;
     public Button tier3Button;
     [SerializeField] private GameObject outputLog;
+    [SerializeField] private GameObject victoryPanel;
 
     Player playerUnit;
     Enemy enemyUnit;
@@ -291,7 +292,7 @@ public class BattleSystem : MonoBehaviour
 
     private void PlayerWon()
     {
-        Debug.Log("yipee you won man... GOOD FUCKING JOB MAN... :)");
+        victoryPanel.SetActive(true);
     }
 
     public void SendMessageToLog(string textToSend, Color color)

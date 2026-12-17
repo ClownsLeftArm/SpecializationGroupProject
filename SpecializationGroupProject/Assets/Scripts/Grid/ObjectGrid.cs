@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Unity.AI.Navigation;
 using Unity.Mathematics;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public class ObjectGrid : MonoBehaviour
 {
@@ -34,13 +36,12 @@ public class ObjectGrid : MonoBehaviour
     }
 
     [SerializeField]
-    private SmartObject ObjToPlace;
-    private Transform InteractionPoint;
-    [SerializeField]
     private Transform tileContainer;
     [SerializeField]
     private GameObject RemovalWarningUI;
+
     
+    private Transform InteractionPoint;
     private MeshRenderer objRenderer = null;
     private Tile[,] grid;
     private HashSet<Vector3> TilesOnGround = new();
@@ -51,10 +52,14 @@ public class ObjectGrid : MonoBehaviour
     private bool canPlace = false;
     private PlayerSim playerSim;
     public GridState gridState;
+    public GameObject toggleButton;
+    [SerializeField] private GameObject cancelText;
 
 
 
     //public int tilesXrow, tilesZrow;
+    [SerializeField]
+    public SmartObject ObjToPlace;
     public const float yPosStart = 0.5f;
     public int tilesPerRow;
     public float tileSize;
@@ -84,11 +89,11 @@ public class ObjectGrid : MonoBehaviour
     }
     void Start()
     {
-        gridState = GridState.removing;
         surface = GetComponent<NavMeshSurface>();
         playerSim = FindAnyObjectByType<PlayerSim>();
         CreateGrid();
         UpdateOccupiedTiles();
+        SwitchState(GridState.idle);
         
         //turn of grid on start
         //Toggle();
@@ -206,6 +211,11 @@ public class ObjectGrid : MonoBehaviour
             PlaceObj();
             return;
         }
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            SwitchState(GridState.idle);
+        }
         
         //rotate input
         if (Input.GetKeyDown(KeyCode.Q))
@@ -223,6 +233,11 @@ public class ObjectGrid : MonoBehaviour
         if (Input.GetMouseButtonDown(1))
         {
             RemoveObj();
+            return;
+        }        
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            SwitchState(GridState.idle);
             return;
         }
 
@@ -441,16 +456,54 @@ public class ObjectGrid : MonoBehaviour
         tileContainer.gameObject.SetActive(GridIsActive);
     }
 
-    public void SwitchToPlacement()
+    public void SwitchState(GridState state)
     {
-        Debug.Log("switched to placement");
-        gridState = GridState.placing;
+        switch (state)
+        {
+            case GridState.placing:
+                gridState = GridState.placing;
+                if (ObjToPlace != null)
+                {
+                    ObjToPlace.gameObject.SetActive(true);
+                }
+                toggleButton.SetActive(true);
+                cancelText.SetActive(true);
+                break;
+            case GridState.removing:
+                gridState = GridState.removing;
+                if (ObjToPlace != null)
+                {
+                    ObjToPlace.gameObject.SetActive(false);
+                }
+                toggleButton.SetActive(true);
+                cancelText.SetActive(true);
+                break;
+            case GridState.idle:
+                gridState = GridState.idle;
+                if (ObjToPlace != null)
+                {
+                    ObjToPlace.gameObject.SetActive(false);
+                }
+                toggleButton.SetActive(false);
+                cancelText.SetActive(false);
+                break;
+        }
     }
-    public void SwitchToRemoving()
-    {
-        Debug.Log("switched to removal");
 
-        gridState = GridState.removing;
+    public void PlacementToggle()
+    {
+        if (gridState == GridState.placing)
+        {
+            SwitchState(GridState.removing);
+            toggleButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().text = "Swap to Placing";
+            return;
+        }
+        if (gridState == GridState.removing)
+        {
+            SwitchState(GridState.placing);
+            toggleButton.GetComponentInChildren<TMPro.TextMeshProUGUI>().text = "Swap to Removing";
+            return;
+        }
     }
 
     public void SelectObj(GameObject obj)
@@ -458,6 +511,7 @@ public class ObjectGrid : MonoBehaviour
         GameObject newObj = Instantiate(obj, new Vector3(0, 0, 0), quaternion.identity); 
         ObjToPlace = newObj.GetComponent<SmartObject>();
     }
+    
 
     
     private void OnDrawGizmos()
@@ -479,7 +533,5 @@ public class ObjectGrid : MonoBehaviour
             Gizmos.color = OccupiedTiles.Contains(v) ? Color.red : Color.green;
             Gizmos.DrawWireCube(v, new Vector3(1, 1, 1));
         }
-
-        
     }
 }
